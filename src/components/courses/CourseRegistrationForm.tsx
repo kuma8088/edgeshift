@@ -73,7 +73,8 @@ export default function CourseRegistrationForm({ signupPageSlug }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+    <div className="max-w-lg mx-auto">
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
       <input
         type="email"
         value={email}
@@ -97,5 +98,10 @@ export default function CourseRegistrationForm({ signupPageSlug }: Props) {
         <p className="text-red-500 text-sm mt-1 sm:col-span-2 basis-full">{error}</p>
       )}
     </form>
+      <p className="text-xs text-gray-500 mt-3 text-center">
+        登録すると、EdgeShift のメールマガジンもお届けします。いつでも解除できます。
+        <a href="/privacy" className="underline hover:text-gray-700 whitespace-nowrap">プライバシーポリシー</a>
+      </p>
+    </div>
   );
 }

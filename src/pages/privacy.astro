@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content } from '../legal/privacy-policy.md';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="プライバシーポリシー"
+  description="EdgeShift のサイト、メールマガジン、講座、商品の販売での個人情報の扱いについて説明します。"
+>
+  <section class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <h1 class="text-3xl font-bold text-[var(--color-text)] mb-10">プライバシーポリシー</h1>
+      <div class="prose max-w-none">
+        <Content />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
