@@ -441,7 +441,7 @@ export default function ShopProductDetail() {
                 <p className="text-sm text-red-600 mb-4">{checkoutError}</p>
               )}
               <p className="text-xs text-gray-500 mb-4">
-                購読すると、EdgeShift のメールマガジンもお届けします。いつでも解除できます。
+                購入すると、EdgeShift のメールマガジンもお届けします。いつでも解除できます。
                 <a href="/privacy" target="_blank" rel="noopener" className="underline hover:text-gray-700 whitespace-nowrap">プライバシーポリシー</a>
               </p>
               <div className="flex gap-3">
