@@ -1,10 +1,11 @@
 ---
 const navItems = [
-  { href: '#skills', label: 'Skills' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#about', label: 'About' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#portfolio', label: 'Portfolio' },
+  { href: '/#about', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/newsletter/archive', label: 'Newsletter' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#contact', label: 'Contact' },
 ];
 ---
 
@@ -21,7 +22,8 @@ const navItems = [
           <li>
             <a
               href={item.href}
-              class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
+              aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+              class="aria-[current=page]:text-violet-700 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
             >
               {item.label}
             </a>
@@ -49,6 +51,7 @@ const navItems = [
           <li>
             <a
               href={item.href}
+              aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
               class="block text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors py-2"
             >
               {item.label}

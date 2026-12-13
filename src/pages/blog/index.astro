@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import { posts } from '../../data/posts';
+
+export const prerender = true;
+const topics = [...new Set(posts.map(post => post.topic))];
+const description = 'ClaudeやObsidianを仕事に取り入れる方法を、実際の手順と動画で紹介します。';
+---
+<BaseLayout title="ブログ" description={description} image={posts[0].cover}>
+  <section class="mx-auto max-w-5xl px-6 pt-12 pb-24 md:pt-16">
+    <h1 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">ブログ</h1>
+    <p class="mt-3 leading-7">{description}</p>
+    <div id="topics" hidden>
+      <div class="mt-8 mb-6 flex flex-wrap gap-2" role="group" aria-label="記事をテーマで絞り込む">
+        {['すべて', ...topics].map((topic, i) => (
+          <button type="button" aria-pressed={i === 0} data-filter={i ? topic : ''}
+            class="cursor-pointer rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium hover:border-violet-600 aria-pressed:border-violet-700 aria-pressed:bg-violet-700 aria-pressed:text-white">
+            {topic}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite" id="count" class="sr-only">{posts.length}件</p>
+    </div>
+    <ul class="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, i) => (
+        <li data-topic={post.topic} class:list={[{ 'col-span-full border-b border-neutral-200 pb-10': i === 0 }]}>
+          <PostCard post={post} featured={i === 0} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('li[data-topic]');
+  document.getElementById('topics')!.hidden = false;
+  filters.forEach(button => button.addEventListener('click', () => {
+    const topic = button.dataset.filter;
+    filters.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+    let shown = 0;
+    items.forEach(item => {
+      item.hidden = Boolean(topic && item.dataset.topic !== topic);
+      if (!item.hidden) shown++;
+    });
+    document.getElementById('count')!.textContent = shown + '件';
+  }));
+</script>

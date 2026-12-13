@@ -1,0 +1,33 @@
+---
+import { pathFor, type Post } from '../../data/posts';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+}
+const { post, featured = false } = Astro.props;
+---
+
+<a href={pathFor(post)} class:list={['group block', { feature: featured }]}>
+  <div class="overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5">
+    <img src={post.cover} alt="" width="1280" height="720" loading={featured ? 'eager' : 'lazy'}
+      class="aspect-video w-full object-contain motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.02]" />
+  </div>
+  <div class="mt-4">
+    <div class="flex items-center gap-3 text-sm">
+      <span class="font-semibold text-violet-700">{post.topic}</span>
+      <time datetime={post.date} class="text-neutral-600 tabular-nums">{post.date.replaceAll('-', '.')}</time>
+    </div>
+    <h2 class:list={['mt-2 font-bold leading-relaxed text-neutral-900 group-hover:text-violet-700', featured ? 'text-xl lg:text-2xl' : 'text-lg']}>
+      {post.title}
+    </h2>
+    {featured && <p class="mt-3 text-sm leading-7 line-clamp-3">{post.description}</p>}
+  </div>
+</a>
+
+<style>
+  @media (min-width: 768px) {
+    .feature { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2rem; }
+    .feature > :last-child { margin-top: 0; }
+  }
+</style>
