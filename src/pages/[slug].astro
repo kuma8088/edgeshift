@@ -25,6 +25,19 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
     </div>
     <h1 class="mt-3 mb-7 text-2xl leading-normal font-bold text-neutral-900 md:text-4xl">{post.title}</h1>
     <img class="w-full rounded-xl" src={post.cover} alt={post.alt} width="1280" height="720" />
+    {post.revision && (
+      <aside class="mt-7 rounded-lg border-l-4 border-violet-600 bg-violet-50 px-5 py-4 text-neutral-800" aria-label="記事の更新情報">
+        <p class="text-sm font-semibold text-violet-800">
+          <time datetime={post.revision.date}>{post.revision.date.replaceAll('-', '.')}</time> 更新
+        </p>
+        <p class="mt-2 leading-7">{post.revision.text}</p>
+        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {post.revision.sources.map(source => (
+            <li><a class="text-violet-800 underline underline-offset-4" href={source.url}>{source.label}</a></li>
+          ))}
+        </ul>
+      </aside>
+    )}
     {headings.length > 1 && (
       <details class="my-8 rounded-xl bg-neutral-50 px-5 py-4 ring-1 ring-neutral-200">
         <summary class="cursor-pointer font-semibold text-neutral-900">この記事の目次</summary>

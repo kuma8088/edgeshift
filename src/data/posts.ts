@@ -9,6 +9,11 @@ export interface Post {
   cover: string;
   alt: string;
   html: string;
+  revision?: {
+    date: string;
+    text: string;
+    sources: { label: string; url: string }[];
+  };
 }
 
 const files = import.meta.glob<Post>('./blog/*.json', { eager: true, import: 'default' });
