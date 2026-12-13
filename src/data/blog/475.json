@@ -1,0 +1,25 @@
+{
+  "id": 475,
+  "slug": "claudian-2-multi-provider-setup-guide",
+  "date": "2026-04-09",
+  "title": "Claudian 2.0 マルチプロバイダー設定ガイド — Claude と ChatGPT を Obsidian で切り替える方法【非エンジニア向け】",
+  "cover": "/images/blog/475.webp",
+  "alt": "Claudian 2.0 マルチプロバイダー設定ガイド — Claude と ChatGPT を Obsidian で切り替える方法【非エンジニア向け】",
+  "description": "Claude Code で作業していて、急に上限が来て止まった経験はありませんか？",
+  "topic": "Obsidian",
+  "html": "<h2>はじめに</h2>\n<p>Claude Code で作業していて、急に上限が来て止まった経験はありませんか？</p>\n<p>あと少しで終わるのに5時間待ち。Claude Max にしても、ピーク時間帯だと上限に当たることがあります。</p>\n<p>Claudian 2.0 のマルチプロバイダー機能を使えば、この問題を解消できます。Settings でプロバイダーを切り替えるだけで、Codex CLI（ChatGPT）にフォールバックして作業を続けられます。</p>\n<p>この記事では、Claudian 2.0 のセットアップ手順、スキル共有、MCP 追加まで解説します。</p>\n<figure><iframe allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube-nocookie.com/embed/oKrZda6LWpY\" title=\"関連動画 | Claudian 2.0 マルチプロバイダー設定ガイド — Claude と ChatGPT を Obsidian で切り替える方法【非エンジニア向け】\"></iframe></figure>\n<h2>Claudian 2.0 のマルチプロバイダーとは</h2>\n<p>Claudian 2.0 の内部は2層構造です。</p>\n<p><strong>core 層</strong> — チャット UI、スキル管理、設定画面（プロバイダーに依存しない共通機能）</p>\n<p><strong>providers 層</strong> — Claude と Codex が並んでいて、切り替えて使える</p>\n<p>この設計のおかげで、どちらの AI エンジンに切り替えても同じ使い勝手で作業できます。</p>\n<h2>セットアップ5分 — 3ステップで完了</h2>\n<h3>Step 1: Claudian を 2.0 にアップデート（1分）</h3>\n<p>BRAT を使っている方は、Obsidian を開くとアップデート通知が来ます。クリックして再起動するだけです。</p>\n<h3>Step 2: Codex CLI インストール + 認証（3分）</h3>\n<p>ターミナルを開いて以下を実行します。</p>\n<pre><code>npm install -g @openai/codex\ncodex</code></pre>\n<p>Node.js が未導入の方は先にインストールしてください。Mac なら <code>brew install node</code>、Windows なら nodejs.org からインストーラーをダウンロードします。</p>\n<h3>Step 3: Settings で Codex を有効化（1分）</h3>\n<p>Obsidian の Settings → Claudian → Codex タブ → Enable Codex provider を ON にします。これで基本セットアップは完了です。</p>\n<h2>2つのAIを使う場合の費用</h2>\n<p>動画ではClaude ProとChatGPT Plusを組み合わせ、当時の支払い額で月約6,500円と計算しました。</p>\n<p>今から試すなら、まずは手元の契約とChatGPT Freeの利用枠で、いつもの作業をどこまで進められるか確認してみてください。</p>\n<h2>スキル共有 — Claude 用スキルを ChatGPT でも使う</h2>\n<p>Claude のチャットで「<code>.claude/skills/</code> のスキルを <code>.codex/skills/</code> にコピーしてください」と頼みます。コピー後に Obsidian を再起動すれば、Codex 側でもスキルが使えます。</p>\n<p>シンボリックリンクは Claudian が認識しないため、物理コピーが必要です。</p>\n<h2>MCP 追加 — チャットで設定ファイルを編集</h2>\n<p>Claude のチャットから「<code>~/.codex/config.toml</code> に MCP サーバーを追加してください」と頼めば、Claude が Codex 用の設定ファイルを編集してくれます。</p>\n<h2>注意点4つ</h2>\n<p><strong>1.</strong> Claudian の Codex 対応は発展途上（公式 README に明記）</p>\n<p><strong>2.</strong> スキル共有は物理コピー + 再起動が必要</p>\n<p><strong>3.</strong> 会話履歴はプロバイダー間で非共有</p>\n<p><strong>4.</strong> MCP は別管理（Claude: settings.json / Codex: config.toml）</p>\n<h2>まとめ</h2>\n<p>片方の利用枠を使い切ったときに、同じノートで続きを書けるか。切り替える前に短い文章で一度試しておくと、いざというときに迷いません。</p>\n<figure><iframe allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube-nocookie.com/embed/oKrZda6LWpY\" title=\"関連動画 | Claudian 2.0 マルチプロバイダー設定ガイド — Claude と ChatGPT を Obsidian で切り替える方法【非エンジニア向け】\"></iframe></figure>\n<p><strong>関連リンク:</strong> <a href=\"https://github.com/YishenTu/claudian\">Claudian GitHub</a> | <a href=\"https://github.com/openai/codex\">Codex CLI</a> | <a href=\"https://youtu.be/KtHHQMXPykM\">前回: Cowork Projects設定</a> | <a href=\"https://www.youtube.com/playlist?list=PLAcQcL-uzlbaN0MvzEjmwVXP6xZNLFiB6\">Claude活用シリーズ</a></p>",
+  "revision": {
+    "date": "2026-12-13",
+    "text": "2つのAIを切り替えるために、最初から2つの有料プランを契約する必要はありません。CodexはChatGPT Freeでも使えます。まず、いつもの作業が利用枠に収まるか試してみてください。",
+    "sources": [
+      {
+        "label": "Codexの対象プランと制限",
+        "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+      },
+      {
+        "label": "Claudianの更新履歴",
+        "url": "https://github.com/YishenTu/claudian/releases"
+      }
+    ]
+  }
+}

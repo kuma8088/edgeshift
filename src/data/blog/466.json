@@ -1,0 +1,25 @@
+{
+  "id": 466,
+  "slug": "claude-outage-claudian-cowork-skills-backup",
+  "date": "2026-04-04",
+  "title": "claude.ai障害でもCoworkのスキルで作業を続ける方法 — Claudianバックアップ環境の作り方",
+  "cover": "/images/blog/466.webp",
+  "alt": "claude.ai障害でもCoworkのスキルで作業を続ける方法 — Claudianバックアップ環境の作り方",
+  "description": "先月、Coworkでスライドを作っていたら突然止まりました。ステータスページを確認すると障害中。復旧まで1時間半、作業が完全に中断しました。",
+  "topic": "Cowork",
+  "html": "<h2>はじめに</h2>\n<p>先月、Coworkでスライドを作っていたら突然止まりました。ステータスページを確認すると障害中。復旧まで1時間半、作業が完全に中断しました。</p>\n<p>2026年3月に困ったのは、作業を続けるための準備を、サービスが止まってから始めることでした。</p>\n<p>この記事では、ClaudianにCoworkのスキルとプラグインをインストールして、障害時のバックアップ環境を作る方法を解説します。</p>\n<p><a href=\"https://youtu.be/fS2rPKVnygo\">https://youtu.be/fS2rPKVnygo</a></p>\n<h2>障害が起きたときに確認すること</h2>\n<p>先に稼働状況を確認します。Web版だけで問題が起きている場合は、手元に保存したファイルを使って別の環境で作業を続けられることがあります。認証やモデル側にも影響が出ていれば、同じサービスを使う別のアプリでも止まる可能性があります。</p>\n<h2>動画で使ったスキルを手元で試す</h2>\n<p>ここからは収録時の構成です。導入前に、今の配布元でスキル名と必要なツールを確認してください。</p>\n<h3>document-skills（17個）</h3>\n<p>Coworkのビルトインスキル相当です。</p>\n<ul>\n<li>PowerPointスライドの作成・編集</li>\n<li>Wordドキュメントの作成</li>\n<li>Excelスプレッドシートの操作</li>\n<li>PDFの読み取りと結合</li>\n<li>Webページのデザイン</li>\n<li>テーマの着せ替え機能</li>\n</ul>\n<p>Coworkで「スライド作って」「表をExcelにまとめて」と指示した時に裏で動いているスキルと同じものです。</p>\n<h3>業務プラグイン（11個）</h3>\n<p>Operations、Sales、Finance、Marketing、Productivity、Legal、Data、Product Management、Customer Supportなど。2月にCoworkと一緒に公開された際、SaaS企業の株価を一日で急落させた話は記憶に新しいのではないでしょうか。Thomson Reutersが過去最大の1日下落（-15.83%）、LegalZoomが-19.68%。市場はこれらのプラグインが既存SaaSを代替しうると判断しました。</p>\n<h2>インストール手順</h2>\n<p>ターミナルでコマンドをコピペするだけです。</p>\n<h3>document-skillsのインストール</h3>\n<pre><code>/plugin install document-skills@anthropic-agent-skills</code></pre>\n<p>これで17個のスキルが一括でインストールされます。</p>\n<h3>業務プラグインのインストール</h3>\n<pre><code>/plugin marketplace add anthropics/knowledge-work-plugins\n/plugin install operations@knowledge-work-plugins</code></pre>\n<p>まずマーケットプレイスを追加し、必要なプラグインを選んでインストールしていきます。</p>\n<p>インストール後、Claudianのチャットで「PPTXスキルある？」と聞けば認識を確認できます。依存ツールが必要な場合は、Claudeが「インストールしていいですか？」と聞いてくるので、承認するだけです。</p>\n<h2>Cowork固有機能の代替状況</h2>\n<p>全機能がそのまま使えるわけではありません。</p>\n<figure><table><thead><tr><th>機能</th><th>代替状況</th></tr></thead><tbody><tr><td>Computer Use（ブラウザ操作）</td><td>Playwright MCPで代替可能。DOMを直接操作するのでむしろ正確</td></tr><tr><td>Computer Use（ブラウザ以外）</td><td>Claudianでは不可</td></tr><tr><td>Dispatch</td><td>Claude Code Channels（Telegram/Discord経由）で代替可能。ただし外部アプリの設定が必要</td></tr><tr><td>Scheduled Tasks</td><td>Claude Codeのcron機能で代替可能</td></tr><tr><td>Projects（永続メモリ）</td><td>CLAUDE.mdとmemoryファイルで代替可能。ファイルベースなので自分で編集しやすい</td></tr></tbody></table></figure>\n<h2>注意点 — APIそのものが落ちた場合</h2>\n<p>Claudianが効くのは、claude.aiのフロントエンド障害の場合です。AnthropicのAPIそのものが落ちた場合は、Claudianも影響を受けます。</p>\n<p>障害の範囲は毎回違います。サービスごとの状況と、最後に保存できたファイルを確認してから作業を再開してください。</p>\n<h2>おわりに</h2>\n<p>Coworkを否定しているわけではありません。メインの作業環境はCoworkで問題ありません。ただ、保険をかけておく。障害が来たらClaudianに切り替えて作業を続け、復旧したらCoworkに戻る。この使い分けです。</p>\n<p>普段から短い作業を一度試しておくと、障害が起きたときにどのファイルから再開すればいいか分かります。</p>\n<p><strong>インストール手順のデモ、稼働率データの比較、代替可否の整理を動画で解説しています:</strong></p>\n<figure><iframe allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube-nocookie.com/embed/fS2rPKVnygo\" title=\"関連動画 | claude.ai障害でもCoworkのスキルで作業を続ける方法 — Claudianバックアップ環境の作り方\"></iframe></figure>\n<p>---</p>\n<p><strong>関連リンク</strong></p>\n<ul>\n<li><a href=\"https://claude.ai/download\">Claude Desktop ダウンロード</a></li>\n<li><a href=\"https://youtu.be/tPLOlIQhax8\">Claudian 導入ガイド（EP5）</a></li>\n<li><a href=\"https://youtu.be/pr4F_Q_So48\">Claudian 設定ガイド（EP8）</a></li>\n<li>前回: <a href=\"https://youtu.be/bqqvPSTfIWE\">サブエージェント3つの使い方（EP10）</a></li>\n<li><a href=\"https://www.youtube.com/playlist?list=PLAcQcL-uzlbaN0MvzEjmwVXP6xZNLFiB6\">Claude活用シリーズ 再生リスト</a></li>\n</ul>",
+  "revision": {
+    "date": "2026-12-13",
+    "text": "画面が止まったら、まず稼働状況を開いて、どのサービスで障害が起きているかを見てください。Claude Codeにも影響が出ていると、Claudianに切り替えても同じところで止まることがあります。",
+    "sources": [
+      {
+        "label": "Claudeの稼働状況",
+        "url": "https://status.claude.com/"
+      },
+      {
+        "label": "Claudianの更新履歴",
+        "url": "https://github.com/YishenTu/claudian/releases"
+      }
+    ]
+  }
+}

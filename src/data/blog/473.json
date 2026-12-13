@@ -1,0 +1,25 @@
+{
+  "id": 473,
+  "slug": "cowork-projects-setup-guide-non-engineer",
+  "date": "2026-04-09",
+  "title": "Cowork Projects の設定方法 — 毎回の説明をゼロにして回答品質を上げる【非エンジニア向け】",
+  "cover": "/images/blog/473.webp",
+  "alt": "Cowork Projects の設定方法 — 毎回の説明をゼロにして回答品質を上げる【非エンジニア向け】",
+  "description": "Coworkを使っていて、毎回同じ説明をしていませんか？",
+  "topic": "Cowork",
+  "html": "<p>Coworkを使っていて、毎回同じ説明をしていませんか？</p>\n<p>「ターゲットは非エンジニアです」「トーンはカジュアルで」「Markdownで出力してください」。チャットを開くたびに前提条件を書いている方は多いと思います。</p>\n<p>これは時間の無駄であるだけでなく、回答品質にも影響します。1つのチャットで長く会話を続けると、古い情報と新しい情報が混在して、Claudeの回答がズレ始めます。</p>\n<p>解決策は、Cowork の Projects 機能を設定して「1会話1タスク」で運用することです。この記事では、Projects の設定方法と運用のコツを解説します。</p>\n<figure><iframe allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube-nocookie.com/embed/KtHHQMXPykM\" title=\"関連動画 | Cowork Projects の設定方法 — 毎回の説明をゼロにして回答品質を上げる【非エンジニア向け】\"></iframe></figure>\n<h2>Cowork Projects とは — スタンドアロンとの違い</h2>\n<p>プロジェクトを作ると、何度も説明する前提を指示として保存できます。たとえば、誰に向けてどんな文章を書くのかを、同じプロジェクトの次の作業にも引き継げます。</p>\n<figure><table><thead><tr><th>比較項目</th><th>スタンドアロン（従来）</th><th>Projects</th></tr></thead><tbody><tr><td>前提条件</td><td>毎回説明し直す</td><td>手順が自動適用</td></tr><tr><td>成果物の共有</td><td>コピペで渡す</td><td>フォルダで自動共有</td></tr><tr><td>記憶</td><td>閉じたら忘れる</td><td>Memory が引き継ぐ</td></tr><tr><td>会話が長くなると</td><td>回答がズレてくる</td><td>タスクごとにリセット</td></tr></tbody></table></figure>\n<h2>設定する4つの項目</h2>\n<p>Projects で設定するのは4つだけです。</p>\n<h3>1. プロジェクト名</h3>\n<p>何のプロジェクトかわかる名前をつけます。「YouTube企画」「ブログ執筆」など、目的がわかればOKです。</p>\n<h3>2. 手順（Instructions）</h3>\n<p>全タスクに共通で適用されるルールです。ここがProjectsのキモです。書くときのポイントは2つあります。</p>\n<ul><li><strong>共通の前提条件だけ書く</strong> — 毎回当てはまる前提条件のみ</li><li><strong>Claude が知っていることは書かない</strong> — 一般常識は不要</li></ul>\n<p>以下のテンプレートを埋めるだけでOKです。</p>\n<pre><code>私について: （自分の仕事・活動内容）\nこのプロジェクトの目的: （何をするためのプロジェクトか）\n納品先: （アウトプットは誰向けか）\nトーン・文体: （カジュアル / ビジネス / 専門用語なし など）\n出力形式: （Markdown / 箇条書き / 表 など）\n行動ルール: （やってほしいこと・やらないでほしいこと）</code></pre>\n<h3>3. ファイル / フォルダ</h3>\n<p>ローカルのフォルダをプロジェクトに接続します。Claudeがそのフォルダの中身を直接読み書きできるようになります。</p>\n<h3>4. Memory（自動）</h3>\n<p>Claudeが会話の中で学んだことを自動で記憶します。設定は不要です。</p>\n<h2>タスク間の引き継ぎ — 3層構造</h2>\n<p><strong>手順（第1層）</strong> — 全タスクに共通の前提条件が自動適用されます。</p>\n<p><strong>ファイル（第2層）</strong> — リサーチの成果物をファイルとして保存し、次のタスクがそれを読んで作業します。確実な引き継ぎの軸です。</p>\n<p><strong>Memory（第3層）</strong> — 判断の背景やニュアンスを自動で補完します。ただし要約レベルなので、詳細データはファイルで渡すのが安全です。</p>\n<h2>1会話1タスクの運用ルール</h2>\n<p>リサーチはリサーチ用のタスクで、構成は構成用のタスクで、執筆は執筆用のタスクで行います。成果物はファイルに保存すれば、次のタスクから読めます。判断の背景はMemoryが補完してくれます。これにより、長い会話で回答がズレる問題が構造的に解消されます。</p>\n<h2>Scheduled Tasks — 定期タスクの自動化</h2>\n<p>「毎週月曜の朝9時にAI関連のニュースをリサーチしてまとめておいて」と設定しておけば、月曜朝にはリサーチ結果が溜まった状態で企画を始められます。</p>\n<h2>まとめ</h2>\n<ol><li>プロジェクトを作る</li><li>手順に共通の前提条件を書く</li><li>1会話1タスク — 成果物はフォルダに保存して次のタスクへ</li></ol>\n<p>手順 + ファイル + Memory の3層構造で、毎回の説明がゼロになり、回答品質も維持できます。</p>\n<figure><iframe allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube-nocookie.com/embed/KtHHQMXPykM\" title=\"関連動画 | Cowork Projects の設定方法 — 毎回の説明をゼロにして回答品質を上げる【非エンジニア向け】\"></iframe></figure>\n<hr/>\n<p><strong>関連リンク</strong></p>\n<ul><li><a href=\"https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-cowork\">Cowork Projects 公式ヘルプ</a></li><li><a href=\"https://claude.ai/download\">Claude Desktop ダウンロード</a></li><li>前回: <a href=\"https://youtu.be/Qff0Ai2lw8o\">Antigravity × Codex でファイル整理をAIに任せる方法（EP12）</a></li><li><a href=\"https://youtu.be/bqqvPSTfIWE\">非エンジニア向けClaudeサブエージェントの3つの使い方</a></li><li><a href=\"https://youtu.be/qiq7_AS4X70\">5分でClaudeを優秀な部下にする方法 — Claude Skills 活用ガイド</a></li><li><a href=\"https://www.youtube.com/playlist?list=PLAcQcL-uzlbaN0MvzEjmwVXP6xZNLFiB6\">Claude活用シリーズ 再生リスト</a></li></ul>",
+  "revision": {
+    "date": "2026-12-13",
+    "text": "プロジェクトの指示と、手元のフォルダに置いたファイルは、使える場所が違います。別の端末で続きをするときは、元のパソコンでClaude Desktopを開いておくと、接続したフォルダも使えます。",
+    "sources": [
+      {
+        "label": "プロジェクトの使い方",
+        "url": "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
+      },
+      {
+        "label": "クラウド実行とローカルファイル",
+        "url": "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile"
+      }
+    ]
+  }
+}

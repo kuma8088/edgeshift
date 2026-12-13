@@ -1,0 +1,33 @@
+{
+  "id": 413,
+  "slug": "a-4-step-guide-to-creating-professional-quality-slides-with-claude-desktop-cowork",
+  "date": "2026-03-03",
+  "title": "Claude Desktop Coworkでプロ品質のスライドを作る4ステップ完全ガイド",
+  "cover": "/images/blog/413.webp",
+  "alt": "A 4-step guide to creating professional-quality slides with Claude Desktop Cowork",
+  "description": "スライド作成に何時間もかけたのに、出来上がりは文字だらけでデザインもバラバラ。Canvaのテンプレートを使ってみても、どこか借り物感があって自分のブランドに合わない。こんな経験はないでしょうか。",
+  "topic": "Cowork",
+  "html": "<p>スライド作成に何時間もかけたのに、出来上がりは文字だらけでデザインもバラバラ。Canvaのテンプレートを使ってみても、どこか借り物感があって自分のブランドに合わない。こんな経験はないでしょうか。</p>\n<p>特にフリーランスや個人事業主にとって、スライドの見た目はそのままブランドイメージに直結します。内容が同じでも、デザインの統一感があるかないかで、受け手の印象はまったく変わります。</p>\n<p>この記事では、<strong>Claude Desktop の Cowork 機能を使って、ブランドに合ったプロ品質のスライドを4ステップで作るワークフロー</strong>を紹介します。</p>\n<h2>よくある「振り出しに戻る」ループ</h2>\n<p>スライドの見た目を改善しようとすると、多くの人がこんなループに陥ります。</p>\n<ol>\n<li><strong>自分で作る</strong> → 文字だらけでダサい</li>\n<li><strong>AIに頼る</strong> → なんか違う、AI感が出る</li>\n<li><strong>他のAIを試す</strong> → ファイルアップロードやDrive経由で手間がかかり、ブランド反映が難しい</li>\n<li><strong>高品質にやろうとする</strong> → CLIやコードが必要でエンジニア向け</li>\n<li><strong>結局、自分で作る</strong> → 最初に戻る…</li>\n</ol>\n<p>このループの根本原因は、<strong>デザインの統一ルールがない状態でスライドを作り始めている</strong>ことです。</p>\n<h2>なぜClaude Desktopなのか</h2>\n<p>ChatGPTもGeminiも、今はPowerPointを生成できます。品質も上がってきています。では何が違うのか。決定的な差は2つあります。</p>\n<p><strong>1. ローカルファイルへの直接アクセス</strong></p>\n<p>Claude Desktop の Cowork は、PC上にあるデザインガイドをそのまま読み込んでスライドを生成できます。ChatGPTやGeminiの場合、ファイルをアップロードしたりGoogle Driveを経由する必要があります。ローカルのマークダウンファイルをパス指定で直接参照できるのは、ワークフローの効率に大きく影響します。</p>\n<p><strong>2. Cowork内部のQAフロー</strong></p>\n<p>Coworkは「生成して終わり」ではなく、生成 → 確認 → 修正のサイクルを内部で自動的に回してから出力します。そのため、一発目の品質が高い。さらに PowerPoint用のClaudeアドイン を使えば、PowerPointの中から直接AIに修正指示ができます。</p>\n<p><strong>生成から修正まで一気通貫でできる。</strong> これが現時点での Claude Desktop の強みです。</p>\n<h2>4ステップ・ワークフロー</h2>\n<p>全体の流れは以下のとおりです。</p>\n<figure><table><thead><tr><th>Step</th><th>内容</th><th>担当</th></tr></thead><tbody><tr><td>Step 1</td><td>デザインガイド生成</td><td>Claude (Cowork)</td></tr><tr><td>Step 2</td><td>スライド一括生成</td><td>Claude (Cowork)</td></tr><tr><td>Step 3</td><td>AI修正</td><td>Claude (PowerPoint用のClaudeアドイン)</td></tr><tr><td>Step 4</td><td>手動仕上げ</td><td>人間</td></tr></tbody></table></figure>\n<h3>必要な環境</h3>\n<ul>\n<li>Claude Desktop（Cowork 機能）</li>\n<li>動画のCoworkを使う場合は対応する有料プラン。組織の設定も確認してください。</li>\n<li>PowerPoint上で修正する場合は、Claudeのアドインが使える環境</li>\n</ul>\n<hr/>\n<h3>Step 1: デザインガイドを生成する</h3>\n<p>ほとんどの人が飛ばすステップですが、<strong>ここが最も重要</strong>です。デザインガイドを先に作ることで、以降のスライド生成に統一感が生まれます。逆に言えば、このステップを飛ばして直接スライドを作るから毎回バラバラになるわけです。</p>\n<p>Cowork を開き、以下のプロンプトを入力します。</p>\n<pre><code>[ブランド名] のブランド情報をWeb検索して、スライド用のデザインガイドを作成してください。\nカラーパレット、フォント、レイアウトルールを含めて、マークダウン形式で design-guide.md として保存してください。</code></pre>\n<p><code>[ブランド名]</code> はご自身のブランド名に置き換えてください。Claude がWeb検索でブランド情報を収集し、カラーパレット・フォント・レイアウトルールをまとめたデザインガイドを生成します。</p>\n<p>出力されたガイドの内容を確認し、ブランドカラーやフォント指定が正しく拾えているかチェックします。問題があれば追加指示で修正してください。</p>\n<hr/>\n<h3>Step 2: スライドを一括生成する</h3>\n<p>Step 1 で作ったデザインガイドを参照しながら、PowerPoint を一括生成します。ここが Cowork の真価を発揮するポイントです。<strong>ローカルファイルをパス指定で直接参照させるため、アップロードの手間はゼロ</strong>です。</p>\n<pre><code>以下の2つのファイルを読み込んで、16:9のPowerPointスライドを生成してください。\n- [デザインガイドのパス] — デザインガイド\n- [スライド内容のパス] — スライドの構成と各スライドの内容\n1スライド1メッセージ。文字だけのスライドは作らず、図・フロー・アイコンで視覚的に表現してください。</code></pre>\n<p><code>[デザインガイドのパス]</code> と <code>[スライド内容のパス]</code> は、それぞれローカルのファイルパスに置き換えてください。例えば以下のような形になります。</p>\n<pre><code>- /Users/yourname/slides/design-guide.md — デザインガイド\n- /Users/yourname/slides/slide-content.md — スライドの構成と各スライドの内容</code></pre>\n<p>Cowork 内部の QA フローにより、デザインガイドのカラーやフォントが反映された状態で PowerPoint が出力されます。一発目からそこそこ使えるレベルのスライドが出てくるのは、このQAフローのおかげです。</p>\n<hr/>\n<h3>Step 3: アドインで修正する</h3>\n<p>動画ではPowerPointの中から修正しました。アドインが使えない場合は、Claudeの会話に戻って、変更したいスライドの番号と修正内容を伝え、もう一度PPTXで書き出してください。</p>\n<p>PowerPoint 上でアドイン を開き、チャット形式で修正指示を出します。</p>\n<pre><code>スライド3の背景色を #1a1a2e に変更してください</code></pre>\n<pre><code>スライド5のレイアウトを2カラムに変更して、左にテキスト、右にアイコンを配置してください</code></pre>\n<p>このように、自然言語で修正指示を出すだけでスライドが更新されます。色の調整、レイアウトの変更、テキストの修正など、PowerPoint を開いたままAIに指示できるのが アドイン の強みです。</p>\n<hr/>\n<h3>Step 4: 手動で仕上げる</h3>\n<p>最後は人間の出番です。テキストの微妙な位置調整、画像の差し替え、アニメーションの設定など、細かい部分だけ手動で仕上げます。</p>\n<p>この手動作業は全体の <strong>約10%</strong> です。残りの90%はStep 1〜3でClaudeが処理しています。</p>\n<h2>ワークフローのポイントまとめ</h2>\n<ol>\n<li><strong>デザインガイドを先に作る</strong>: これが統一感の源。飛ばさないこと</li>\n<li><strong>ローカルファイル参照を活用する</strong>: アップロード不要で、ファイルパス指定だけでデザインガイドを読み込ませる</li>\n<li><strong>一発で完璧を求めない</strong>: 生成 → アドインで修正 → 手動仕上げの3段階で品質を上げる</li>\n<li><strong>プロンプトは再利用する</strong>: 一度作ったデザインガイドとプロンプトは、次回以降も使い回せる</li>\n</ol>\n<h2>おわりに</h2>\n<p>「AIでスライドを作る」というと、プロンプトを投げて出てきたものをそのまま使うイメージがあるかもしれません。しかし実際に品質を上げるには、<strong>デザインガイドという中間成果物を挟む</strong>ことが重要です。</p>\n<p>Claude Desktop の Cowork は、ローカルファイルの直接参照と内部 QA フローによって、この「デザインガイド → スライド生成 → 修正」の一連の流れを一気通貫で実行できます。</p>\n<p>この記事の内容は、YouTube 動画でも実際の操作画面つきで解説しています。プロンプトのコピペだけでは伝わらない、Cowork の操作感や アドイン での修正の手軽さをぜひ動画で確認してみてください。</p>\n<figure><iframe allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://www.youtube-nocookie.com/embed/gU0gCLi1qSc\" title=\"関連動画 | Claude Desktop Coworkでプロ品質のスライドを作る4ステップ完全ガイド\"></iframe></figure>\n<hr/>\n<p><strong>関連リンク</strong></p>\n<ul>\n<li><a href=\"https://claude.ai/download\">Claude Desktop ダウンロード</a></li>\n<li><a href=\"https://support.claude.com/en/articles/13521390\">Claude for PowerPointの使い方</a></li>\n</ul>\n<p></p>",
+  "revision": {
+    "date": "2026-12-13",
+    "text": "「Coworkのタブがない」という方は、そのままチャットで「PowerPoint形式で作って」と頼んでください。新しい画面では入口が一つになりました。スライドを作るところまでなら、Freeでも試せます。",
+    "sources": [
+      {
+        "label": "統合後のClaudeの使い方",
+        "url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
+      },
+      {
+        "label": "ファイル作成の対応範囲",
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
+      },
+      {
+        "label": "Coworkの対象プラン",
+        "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
+      },
+      {
+        "label": "Claude for PowerPoint",
+        "url": "https://claude.com/docs/office-agents/powerpoint"
+      }
+    ]
+  }
+}
