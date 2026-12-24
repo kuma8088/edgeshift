@@ -23,3 +23,10 @@ export const posts = Object.values(files).sort(
 );
 
 export const pathFor = (post: Post) => '/' + post.slug + '/';
+
+// The next three articles on the same topic, wrapping around, so none is left unlinked.
+export const relatedTo = (post: Post) => {
+  const same = posts.filter(other => other.topic === post.topic);
+  const index = same.findIndex(other => other.id === post.id);
+  return [...same.slice(index + 1), ...same.slice(0, index)].slice(0, 3);
+};

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/blog/PostCard.astro';
-import { posts, type Post } from '../data/posts';
+import { posts, relatedTo, type Post } from '../data/posts';
 
 export const prerender = true;
 export function getStaticPaths() {
@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 interface Props { post: Post }
 const { post } = Astro.props;
-const related = posts.filter(other => other.topic === post.topic && other.id !== post.id).slice(0, 3);
+const related = relatedTo(post);
 const headings: string[] = [];
 const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
   headings.push(title);

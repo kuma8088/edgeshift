@@ -4,6 +4,8 @@ import TypingHero from '../components/TypingHero.astro';
 import ContactForm from '../components/ContactForm.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { ZennArticles } from '../components/zenn';
+import PostCard from '../components/blog/PostCard.astro';
+import { posts } from '../data/posts';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
@@ -436,6 +438,19 @@ const certifications = [
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Latest articles on this site (White) -->
+  <section id="latest-posts" class="py-16 bg-white border-t border-[var(--color-border)]">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 class="text-2xl font-bold text-[var(--color-accent)]">ブログの新着記事</h2>
+        <a href="/blog/" class="font-semibold text-[var(--color-accent)] hover:underline">記事の一覧を見る →</a>
+      </div>
+      <ul class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.slice(0, 3).map(post => <li><PostCard post={post} /></li>)}
+      </ul>
     </div>
   </section>
 

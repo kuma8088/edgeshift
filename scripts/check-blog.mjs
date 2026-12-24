@@ -1,4 +1,5 @@
-// Run after npm run build. No network access or runtime dependencies.
+// Run after npm run build. No runtime dependencies.
+// With the URL of a local server (npx wrangler pages dev dist), also opens the top page and every sitemap page.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -35,4 +36,57 @@ for (const post of posts) {
 }
 const byId = id => posts.find(post => post.id === id);
 assert.ok(byId(441).html.includes('href="/' + byId(433).slug + '/"'));
+
+// Sitemap: only pages meant for search, and true dates on the articles.
+const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)]
+  .map(([, loc, lastmod]) => ({ path: new URL(loc).pathname, lastmod }));
+assert.equal(entries.length, sitemap.split('<loc>').length - 1);
+const listed = new Map(entries.map(entry => [entry.path, entry.lastmod]));
+const noindex = readdirSync('src/layouts').filter(name => read('src/layouts/' + name).includes('noindex'));
+const pages = readdirSync('src/pages', { recursive: true })
+  .filter(name => name.endsWith('.astro') && !name.includes('['));
+const hidden = pages.filter(name => noindex.some(layout => read('src/pages/' + name).includes(layout)))
+  .map(name => '/' + name.replace(/(index)?\.astro$/, '/').replace(/\/+$/, '') + '/');
+assert.ok(hidden.includes('/admin/') && hidden.includes('/auth/login/'));
+for (const path of [...hidden, '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/']) {
+  assert.ok(!listed.has(path), 'should not be in the sitemap: ' + path);
+}
+for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/shop/', '/newsletter/archive/', '/courses/elementor-manual/']) {
+  assert.ok(listed.has(path), 'missing from the sitemap: ' + path);
+}
+const dates = new Map(posts.map(post => ['/' + post.slug + '/', post.revision?.date ?? post.date]));
+for (const [path, lastmod] of listed) {
+  assert.equal(lastmod?.slice(0, 10), dates.get(path), 'lastmod of ' + path);
+}
+
+// Related articles: same topic, never itself, and every article is linked at least once.
+const linked = new Map(posts.map(post => [post.slug, 0]));
+for (const post of posts) {
+  const section = read('dist/' + post.slug + '/index.html').split('の関連記事</h2>')[1]?.split('</section>')[0] ?? '';
+  const slugs = [...section.matchAll(/<a href="\/([^"]+)\/"/g)].map(match => match[1]);
+  assert.ok(slugs.length <= 3 && new Set(slugs).size === slugs.length, post.slug);
+  for (const slug of slugs) {
+    const other = posts.find(item => item.slug === slug);
+    assert.ok(other && other.id !== post.id && other.topic === post.topic, post.slug + ' -> ' + slug);
+    linked.set(slug, linked.get(slug) + 1);
+  }
+}
+const orphans = [...linked].filter(([, count]) => count === 0).map(([slug]) => slug);
+assert.deepEqual(orphans, [], 'never shown as related');
+const server = process.argv[2];
+if (server) {
+  const open = async path => {
+    const response = await fetch(new URL(path, server), { redirect: 'manual' });
+    assert.equal(response.status, 200, path);
+    return response.text();
+  };
+  for (const path of listed.keys()) {
+    assert.ok(!(await open(path)).includes('noindex'), 'noindex: ' + path);
+  }
+  const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 3);
+  const section = (await open('/')).split('id="latest-posts"')[1]?.split('</section>')[0] ?? '';
+  assert.deepEqual([...section.matchAll(/<a href="(\/[^"]+)" class="group/g)].map(match => match[1]),
+    latest.map(post => '/' + post.slug + '/'));
+  console.log('Verified the top page and ' + listed.size + ' sitemap pages on ' + server);
+}
 console.log('Verified blog index and ' + posts.length + ' articles.');
