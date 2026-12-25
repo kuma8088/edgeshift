@@ -1,0 +1,74 @@
+---
+// The sections both top pages share, below the plugins and the videos.
+import Phrase from '../Phrase.astro';
+import ContactForm from '../ContactForm.astro';
+import NewsletterForm from '../NewsletterForm.astro';
+import PostCard from '../blog/PostCard.astro';
+import { copy } from '../../data/copy';
+import { posts } from '../../data/posts';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<!-- #blog was the list of Zenn articles here. -->
+<span id="blog"></span>
+<section id="latest-posts" class="phrase scroll-mt-16 bg-[var(--color-accent-light)] py-16 md:py-24">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <h2 class="text-2xl md:text-[1.9rem]">{copy.blog_h2}</h2>
+      <a href="/blog/" class="font-bold text-[var(--color-accent)] underline underline-offset-4">記事の一覧を見る</a>
+    </div>
+    <ul class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.slice(0, 3).map(post => <li><PostCard post={post} /></li>)}
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
+  <div class="mx-auto grid max-w-5xl items-start gap-8 px-6 sm:grid-cols-[11rem_1fr] md:gap-12">
+    <img src="/images/profile.webp" width="480" height="715" alt="プロフィールのイラスト" loading="lazy" class="h-36 w-36 rounded-full sm:h-44 sm:w-44 object-cover object-top" />
+    <div>
+      <h2 class="text-2xl md:text-[1.9rem]"><Phrase text={copy.about_h2} /></h2>
+      {copy.about_body.map(text => <p class="mt-4 leading-8 text-[var(--color-text)]">{text}</p>)}
+      <p class="mt-5"><a href="/about/" class="font-bold text-[var(--color-accent)] underline underline-offset-4">経歴と資格を見る</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- #skills and #portfolio were sections here; old links still land on the way to /works/. -->
+<section id="portfolio" class="phrase scroll-mt-16 bg-white pb-16 md:pb-24">
+  <div id="skills" class="mx-auto max-w-5xl scroll-mt-16 px-6">
+    <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 border-t border-[var(--color-border)] pt-10">
+    <div class="max-w-2xl">
+      <h2 class="text-xl"><Phrase text={copy.works_h2} /></h2>
+      <p class="mt-2 leading-8 text-[var(--color-text)]">{copy.works_body}</p>
+    </div>
+    <a href="/works/" class="font-bold text-[var(--color-accent)] underline underline-offset-4">構築事例を見る</a>
+    </div>
+  </div>
+</section>
+
+{turnstileSiteKey && (
+  <section id="newsletter" class="phrase scroll-mt-16 bg-[var(--color-accent-light)] py-16 md:py-24">
+    <div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-2 md:gap-14">
+      <div>
+        <h2 class="mb-4 text-2xl md:text-[1.9rem]">Newsletter</h2>
+        <p class="leading-8 [word-break:auto-phrase] text-[var(--color-text)]">
+          最新の技術情報やプロジェクトのアップデートをお届けします。<br />
+          月1〜2回程度の配信です。
+        </p>
+      </div>
+      <NewsletterForm turnstileSiteKey={turnstileSiteKey} />
+    </div>
+  </section>
+)}
+
+<section id="contact" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
+  <div class="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-2 md:gap-14">
+    <div>
+      <h2 class="mb-4 text-2xl md:text-[1.9rem]">お問い合わせ</h2>
+      <p class="leading-8 text-[var(--color-text)]">{copy.contact_body}</p>
+    </div>
+    <ContactForm endpoint={`${(import.meta.env.SITE || 'https://edgeshift.tech').replace(/\/$/, '')}/api/contact`} />
+  </div>
+</section>

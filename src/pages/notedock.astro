@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PluginHead from '../components/plugin/PluginHead.astro';
+import PluginPoints from '../components/plugin/PluginPoints.astro';
+import PluginBefore from '../components/plugin/PluginBefore.astro';
+import VideoCard from '../components/home/VideoCard.astro';
+import { copy } from '../data/copy';
+import { plugins } from '../data/plugins';
+import { videos } from '../data/videos';
+
+export const prerender = true;
+const plugin = plugins[0];
+const button = 'rounded bg-[var(--color-accent)] px-7 py-4 font-bold text-white hover:bg-[var(--color-accent-hover)]';
+const link = 'font-bold text-[var(--color-accent)] underline underline-offset-4';
+---
+
+<BaseLayout title={copy.nd_title} description={copy.nd_desc}>
+  <PluginHead name={plugin.name} kind={plugin.kind} tagline={copy.nd_catch} lead={copy.nd_page_lead}
+    image={{ ...plugin.image, note: 'サンプルのノートを開いた画面です。Claudeのデスクトップアプリでは、この画面がチャットの右側に出ます' }}>
+    <a href="#install" class={button}>入れ方を見る</a>
+    <a href={plugin.repo} target="_blank" rel="noopener noreferrer" class={link}>GitHubで見る</a>
+  </PluginHead>
+  <PluginPoints points={copy.nd_points} images={[
+    { src: '/images/plugins/notedock-calendar.webp', width: 388, height: 364, ground: '#faf9f5', alt: 'カレンダーの日付を選ぶと、その日のノートが開く' },
+    { src: '/images/plugins/notedock-tasks.webp', width: 383, height: 305, ground: '#faf9f5', alt: 'タスクは、期日の近い順にまとめて見られる' },
+  ]} />
+  <PluginBefore items={copy.nd_before} />
+  <section id="install" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
+    <div class="mx-auto grid max-w-5xl gap-12 px-6 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 class="text-2xl md:text-[1.9rem]">入れ方（インストール）</h2>
+        <ol class="mt-6 list-decimal space-y-3 pl-6 leading-8 text-[var(--color-text)] marker:font-bold marker:text-[var(--color-accent)]">
+          {copy.nd_steps.map(step => <li>{step}</li>)}
+        </ol>
+        <p class="mt-6 leading-8 text-[var(--color-text)]">{copy.nd_steps_note}</p>
+        <div class="mt-6"><a href={`${plugin.repo}#日本語`} target="_blank" rel="noopener noreferrer" class={`inline-block ${button}`}>GitHubで手順を見る</a></div>
+        <h2 class="mt-12 text-xl">Codexアプリを使っている方へ</h2>
+        <p class="mt-3 leading-8 text-[var(--color-text)]">{copy.nd_codex}</p>
+        <p class="mt-2"><a href="https://github.com/kuma8088/notedock-codex" target="_blank" rel="noopener noreferrer" class={link}>NoteDock for CodexをGitHubで見る</a></p>
+      </div>
+      <div>
+        <h2 class="text-xl">動画とブログで見る</h2>
+        <div class="mt-5"><VideoCard video={videos.notedock} /></div>
+        <p class="mt-6"><a href="/claude-notedock-edit-notes/" class={link}>ブログで使い方を読む</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

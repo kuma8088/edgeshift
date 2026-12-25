@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PluginHead from '../components/plugin/PluginHead.astro';
+import PluginPoints from '../components/plugin/PluginPoints.astro';
+import PluginBefore from '../components/plugin/PluginBefore.astro';
+import { copy } from '../data/copy';
+import { plugins } from '../data/plugins';
+
+export const prerender = true;
+const plugin = plugins[1];
+const button = 'rounded bg-[var(--color-accent)] px-7 py-4 font-bold text-white hover:bg-[var(--color-accent-hover)]';
+const link = 'font-bold text-[var(--color-accent)] underline underline-offset-4';
+const vault = 'https://github.com/kuma8088/polaris-planner-vault';
+const [[vaultTitle, vaultBody], [pluginTitle, pluginBody]] = copy.pp_ways;
+---
+
+<BaseLayout title={copy.pp_title} description={copy.pp_desc}>
+  <PluginHead name={plugin.name} kind={plugin.kind} tagline={copy.pp_catch} lead={copy.pp_page_lead}
+    image={{ ...plugin.image, note: '架空の人の計画を入れた、ホームの画面です' }}>
+    <a href="#install" class={button}>入れ方を見る</a>
+    <a href={plugin.repo} target="_blank" rel="noopener noreferrer" class={link}>GitHubで見る</a>
+  </PluginHead>
+  <PluginPoints points={copy.pp_points} images={[
+    { ...plugin.row, alt: '今日のタスクの下に、つながる目標が出る' },
+    { src: '/images/plugins/polaris-project.webp', width: 960, height: 682, alt: 'プロジェクトの期限と次の仕事も、同じ画面で見られる' },
+  ]} />
+  <PluginBefore items={copy.pp_before} />
+  <section id="install" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
+    <div class="mx-auto max-w-5xl px-6">
+      <h2 class="text-2xl md:text-[1.9rem]">入れ方（インストール）は2通り</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <div class="flex flex-col rounded-xl border-2 border-[var(--color-accent)] p-6 md:p-8">
+          <h3 class="text-xl">{vaultTitle}</h3>
+          <p class="mt-3 mb-6 leading-8 text-[var(--color-text)]">{vaultBody}</p>
+          <a href={vault} target="_blank" rel="noopener noreferrer" class={`mt-auto self-start ${button}`}>設定済みのVaultを見る</a>
+        </div>
+        <div class="flex flex-col rounded-xl border-2 border-[var(--color-border)] p-6 md:p-8">
+          <h3 class="text-xl">{pluginTitle}</h3>
+          <p class="mt-3 mb-6 leading-8 text-[var(--color-text)]">{pluginBody}</p>
+          <div class="mt-auto flex flex-wrap gap-x-6 gap-y-3">
+            <a href={`${plugin.repo}/blob/main/README.ja.md`} target="_blank" rel="noopener noreferrer" class={link}>GitHubで手順を見る</a>
+            <a href="https://community.obsidian.md/plugins/polaris-planner" target="_blank" rel="noopener noreferrer" class={link}>Obsidianの公式サイトで見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

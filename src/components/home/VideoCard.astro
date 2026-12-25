@@ -1,0 +1,25 @@
+---
+import type { Video } from '../../data/videos';
+
+interface Props {
+  video: Video;
+  eager?: boolean;
+  large?: boolean;
+  /** Heading level that fits the page around the card. */
+  as?: 'h2' | 'h3' | 'h4';
+}
+const { video, eager = false, large = false, as: Heading = 'h3' } = Astro.props;
+const [year, month] = video.month.split('-');
+---
+
+<a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" class="group block">
+  <div class="relative overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5">
+    <img src={`/images/youtube/${video.id}.webp`} alt="" width="720" height="405" loading={eager ? 'eager' : 'lazy'}
+      class="aspect-video w-full object-cover" />
+    {large && <span aria-hidden="true" class="absolute bottom-3 right-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-accent)] text-white ring-2 ring-white">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+    </span>}
+  </div>
+  <Heading class:list={['mt-3 font-black leading-relaxed text-[var(--color-accent)]', large ? 'text-lg' : 'text-base']}>{video.title}</Heading>
+  <p class="mt-1 flex items-center gap-1.5 text-sm text-[var(--color-text-secondary)]"><svg aria-hidden="true" class="h-4 w-4 text-[var(--color-accent)]" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>{year}年{Number(month)}月公開<span class="sr-only">、YouTubeで開きます</span></p>
+</a>

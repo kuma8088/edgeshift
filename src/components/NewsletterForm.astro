@@ -8,20 +8,20 @@ interface Props {
 const { endpoint = '/api/newsletter/subscribe', turnstileSiteKey, referralCode } = Astro.props;
 ---
 
-<div class="max-w-md mx-auto">
+<div class="w-full">
   <form id="newsletter-form" class="text-left">
     <div class="space-y-4">
       <!-- Email -->
       <div>
         <label for="newsletter-email" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
-          メールアドレス <span class="text-red-500">*</span>
+          メールアドレス <span class="text-[var(--color-error)]">*</span>
         </label>
         <input
           type="email"
           id="newsletter-email"
           name="email"
           required
-          class="w-full px-4 py-3 rounded border border-[var(--color-border)] bg-white text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent)] transition-colors"
+          class="w-full px-4 py-3 rounded border border-[var(--color-text-muted)] bg-white text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent)] transition-colors"
           placeholder="example@email.com"
         />
       </div>
@@ -35,7 +35,7 @@ const { endpoint = '/api/newsletter/subscribe', turnstileSiteKey, referralCode }
           type="text"
           id="newsletter-name"
           name="name"
-          class="w-full px-4 py-3 rounded border border-[var(--color-border)] bg-white text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent)] transition-colors"
+          class="w-full px-4 py-3 rounded border border-[var(--color-text-muted)] bg-white text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent)] transition-colors"
           placeholder="山田 太郎"
         />
       </div>
@@ -48,7 +48,7 @@ const { endpoint = '/api/newsletter/subscribe', turnstileSiteKey, referralCode }
         <button
           type="submit"
           id="newsletter-submit-btn"
-          class="w-full bg-[var(--color-accent)] text-white px-6 py-3 rounded font-medium hover:bg-[var(--color-accent-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          class="w-full bg-[var(--color-accent)] text-white px-6 py-3.5 rounded font-bold hover:bg-[var(--color-accent-hover)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           <span id="newsletter-btn-text">登録する</span>
           <svg id="newsletter-btn-spinner" class="hidden animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -58,7 +58,7 @@ const { endpoint = '/api/newsletter/subscribe', turnstileSiteKey, referralCode }
         </button>
       </div>
 
-      <p class="text-xs text-[var(--color-text-muted)] text-center">
+      <p class="text-xs text-[var(--color-text-muted)] leading-5">
         登録後、確認メールが届きます。メール内のリンクをクリックして登録を完了してください。
       </p>
     </div>

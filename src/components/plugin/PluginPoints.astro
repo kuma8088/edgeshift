@@ -1,0 +1,29 @@
+---
+interface Props {
+  points: string[][];
+  images: { src: string; width: number; height: number; alt: string; /** Colour of the screen, for a small picture kept at its own size inside a frame. */ ground?: string }[];
+}
+const { points, images } = Astro.props;
+---
+
+<section class="phrase bg-white py-16 md:py-24">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-2xl md:text-[1.9rem]">できること</h2>
+    <div class="mt-8 grid gap-10 md:grid-cols-3">
+      {points.map(([title, body]) => (
+        <div class="border-t-4 border-[var(--color-accent)] pt-4">
+          <h3 class="text-xl">{title}</h3>
+          <p class="mt-3 leading-8 text-[var(--color-text)]">{body}</p>
+        </div>
+      ))}
+    </div>
+    <div class:list={['mt-12 grid gap-8 md:gap-12', { 'sm:grid-cols-2': images.length > 1 }]}>
+      {images.map(image => (
+        <figure class="flex flex-col">
+          <div class:list={['flex flex-1 items-center justify-center overflow-hidden rounded-xl border border-[var(--color-border)]', image.ground && 'p-6 md:p-8']} style={image.ground && `background:${image.ground}`}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class:list={['h-auto', image.ground ? 'max-w-full' : 'w-full']} /></div>
+          <figcaption class="mt-3 text-[var(--color-text)]">{image.alt}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

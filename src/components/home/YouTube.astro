@@ -1,0 +1,23 @@
+---
+import Phrase from '../Phrase.astro';
+import VideoCard from './VideoCard.astro';
+import { copy } from '../../data/copy';
+import { CHANNEL_URL, videos as v } from '../../data/videos';
+
+const picks = [v.goals, v.yearToDay, v.year, v.folders, v.projects, v.choose];
+---
+
+<section id="youtube" class="phrase scroll-mt-16 bg-[var(--color-accent-light)] py-16 md:py-24">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl md:text-[1.9rem]"><Phrase text={copy.yt_h2} /></h2>
+        <p class="mt-4 leading-8 text-[var(--color-text)]">{copy.yt_lead}</p>
+      </div>
+      <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" class="rounded bg-[var(--color-accent)] px-6 py-3.5 font-bold text-white hover:bg-[var(--color-accent-hover)]">YouTubeチャンネルを見る</a>
+    </div>
+    <ul class="mt-10 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {picks.map(video => <li><VideoCard video={video} /></li>)}
+    </ul>
+  </div>
+</section>

@@ -1,24 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { copy } from '../data/copy';
 
 export const prerender = true;
 ---
 
 <BaseLayout
-  title="お問い合わせ - EdgeShift"
-  description="EdgeShiftへのお問い合わせはこちら。プロジェクトのご相談、技術的なご質問など、お気軽にお問い合わせください。"
+  title="お問い合わせ"
+  description={copy.contact_desc}
 >
-  <section class="py-24 bg-white">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="text-center mb-10">
-        <h1 class="text-3xl font-bold text-[var(--color-text)] mb-6">Contact</h1>
-        <p class="text-[var(--color-text-secondary)] max-w-lg mx-auto">
-          プロジェクトのご相談、技術的なご質問など、お気軽にお問い合わせください。
+  <section class="py-16 md:py-24 bg-white">
+    <div class="mx-auto max-w-5xl px-6">
+     <div class="grid gap-10 md:grid-cols-2 md:gap-14">
+      <div>
+        <h1 class="text-[1.75rem] leading-snug md:text-[2.6rem] mb-4">お問い合わせ</h1>
+        <p class="leading-8 text-[var(--color-text)]">
+          {copy.contact_page_body}
         </p>
       </div>
 
       <ContactForm endpoint={`${(import.meta.env.SITE || 'https://edgeshift.tech').replace(/\/$/, '')}/api/contact`} />
+     </div>
 
       <div class="mt-12 pt-8 border-t border-[var(--color-border)]">
         <p class="text-center text-[var(--color-text-muted)] text-sm mb-4">または SNS でもお気軽にどうぞ</p>

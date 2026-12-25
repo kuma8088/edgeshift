@@ -11,7 +11,7 @@ const { post, featured = false } = Astro.props;
 <a href={pathFor(post)} class:list={['group block', { feature: featured }]}>
   <div class="overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5">
     <img src={post.cover} alt="" width="1280" height="720" loading={featured ? 'eager' : 'lazy'}
-      class="aspect-video w-full object-contain motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.02]" />
+      class="aspect-video w-full object-cover object-left motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.02]" />
   </div>
   <div class="mt-4">
     <div class="flex items-center gap-3 text-sm">
