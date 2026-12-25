@@ -53,6 +53,7 @@ const fullTitle = `${title} | EdgeShift`;
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
   </head>
   <body class="site min-h-screen flex flex-col">
     <Header />

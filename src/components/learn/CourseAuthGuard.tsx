@@ -1,11 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { registerForCourse } from '../../utils/auth-api';
+import { requestMagicLink } from '../../utils/auth-api';
 
-interface CourseAuthGuardProps {
-  registrationUrl?: string;
-}
-
-export function CourseAuthGuard({ registrationUrl = '/shop' }: CourseAuthGuardProps) {
+export function CourseAuthGuard() {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,7 +24,7 @@ export function CourseAuthGuard({ registrationUrl = '/shop' }: CourseAuthGuardPr
     setLoading(true);
     setError('');
 
-    const result = await registerForCourse(email.trim());
+    const result = await requestMagicLink(email.trim());
 
     if (result.success) {
       setSent(true);
@@ -61,8 +57,8 @@ export function CourseAuthGuard({ registrationUrl = '/shop' }: CourseAuthGuardPr
           メールを確認してください
         </h2>
         <p className="text-gray-600 mb-4">
-          <span className="font-medium">{email}</span> に
-          ログインリンクを送信しました。
+          <span className="font-medium">{email}</span> が登録済みなら、
+          ログインリンクが届きます。
         </p>
         <p className="text-sm text-gray-500">
           メールのリンクをクリックすると、コースにアクセスできます。
@@ -83,7 +79,7 @@ export function CourseAuthGuard({ registrationUrl = '/shop' }: CourseAuthGuardPr
         <p className="text-gray-600 text-sm mb-6">
           このコースを閲覧するにはログインが必要です。
           <br />
-          メールアドレスを入力すると、ログインリンクをお送りします。
+          登録済みのメールアドレスに、ログインリンクをお送りします。
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-3">
@@ -94,7 +90,7 @@ export function CourseAuthGuard({ registrationUrl = '/shop' }: CourseAuthGuardPr
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@email.com"
               autoComplete="email"
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-lg
+              className="flex-1 min-w-0 px-4 py-3 border border-gray-300 rounded-lg
                        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
                        text-gray-900 placeholder-gray-400"
             />
@@ -114,14 +110,14 @@ export function CourseAuthGuard({ registrationUrl = '/shop' }: CourseAuthGuardPr
         </form>
 
         <p className="text-sm text-gray-400 mt-6">
-          まだ登録していない方は
+          新しい登録は受け付けていません。ログインできないときは
           <a
-            href={registrationUrl}
-            className="text-blue-600 hover:text-blue-800 underline ml-1"
+            href="/contact/"
+            className="text-blue-600 hover:text-blue-800 underline mx-1"
           >
-            こちら
+            お問い合わせ
           </a>
-          から無料登録
+          ください。
         </p>
       </div>
     </div>

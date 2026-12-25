@@ -10,6 +10,7 @@ import cloudflare from '@astrojs/cloudflare';
 const notForSearch = [
   '/admin/', '/auth/', '/learn/', '/my/',
   '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/',
+  '/courses/elementor-manual/', // Registration closed
 ];
 
 // The date the text last changed: the update date shown on the article, or its publication date.

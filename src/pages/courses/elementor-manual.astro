@@ -1,213 +1,38 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CourseRegistrationForm from '../../components/courses/CourseRegistrationForm';
 
 export const prerender = true;
-
-// Udemy Module 2-10 対応のセクション
-const sections = [
-  { module: 2, title: 'WordPress初期設定', lectures: 2 },
-  { module: 3, title: 'Elementor基本設定', lectures: 2 },
-  { module: 4, title: 'Heroセクション', lectures: 2 },
-  { module: 5, title: 'コンテンツセクション', lectures: 3 },
-  { module: 6, title: 'Aboutページ', lectures: 2 },
-  { module: 7, title: 'サービスページ', lectures: 2 },
-  { module: 8, title: 'コンタクトページ', lectures: 2 },
-  { module: 9, title: 'ブログページ', lectures: 1 },
-  { module: 10, title: 'メニュー・ツール', lectures: 2 },
-];
-
-const totalLectures = sections.reduce((sum, s) => sum + s.lectures, 0);
-
-const painPoints = [
-  {
-    icon: 'rewind',
-    text: '動画を何度も巻き戻して、コードや手順を確認している',
-  },
-  {
-    icon: 'clipboard',
-    text: '動画からコードをコピーできず、手入力でタイプミスが起きる',
-  },
-  {
-    icon: 'search',
-    text: '「あの手順どこだっけ？」と動画を探し回る時間がもったいない',
-  },
-];
-
-const features = [
-  {
-    title: 'コードブロック＋Copyボタン',
-    description: '動画内のコードスニペットをワンクリックでコピー。手入力のタイプミスゼロ。',
-    image: '/images/lp/code-block.png',
-  },
-  {
-    title: 'いつでもピンポイント参照',
-    description: 'テキスト検索で必要な手順にすぐアクセス。動画を探し回る必要なし。',
-    image: '/images/lp/step-by-step.png',
-  },
-  {
-    title: '自分のペースで進められる',
-    description: '動画の速度に縛られず、理解できた部分は飛ばし、難しい部分はじっくり読める。',
-    image: '/images/lp/curriculum.png',
-  },
-];
-
-const registrationSteps = [
-  { number: 1, title: 'メールアドレスを入力', description: '下のフォームにメールアドレスを入力' },
-  { number: 2, title: '届いたメールのリンクをクリック', description: '確認メールのリンクをクリックするだけ' },
-  { number: 3, title: 'すべてのレクチャーにアクセス', description: '全18レクチャーのテキストマニュアルがすぐに閲覧可能' },
-];
-
-const stats = [
-  { value: '9', label: 'セクション' },
-  { value: '18', label: 'レクチャー' },
-  { value: '無料', label: '受講料' },
-];
 ---
 
 <BaseLayout
-  title="Elementorテキストマニュアル - Udemy受講者向け無料コース"
-  description="Udemyコースの学習効率を最大化するテキストマニュアル。コピペ可能なコードブロック付きで、動画を巻き戻す手間を解消。全18レクチャー無料。"
+  title="Elementorテキストマニュアル（新しい登録は終了しました）"
+  description="Udemy受講者向けのElementorテキストマニュアルは、新しい登録の受付を終了しました。登録済みの方は、これまでどおりご覧いただけます。"
 >
-  <!-- Section 1: Hero (white) -->
-  <section class="bg-white">
-    <div class="max-w-4xl mx-auto px-6 py-20 md:py-28 text-center">
-      <span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-[var(--color-accent-light)] text-[var(--color-accent)] mb-6">
-        Udemy受講者向け / 無料テキストマニュアル
-      </span>
-      <h1 class="text-3xl md:text-5xl font-bold leading-tight text-[var(--color-text)] mb-6">
-        Udemyコースの学習効率を最大化する<br class="hidden md:block" />テキストマニュアル
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="py-16 md:py-24">
+    <div class="max-w-2xl mx-auto px-6">
+      <p class="text-sm font-medium text-[var(--color-accent)] mb-4">Udemy受講者向け Elementorテキストマニュアル</p>
+      <h1 class="text-3xl md:text-4xl font-bold leading-tight text-[var(--color-text)] mb-6">
+        新しい登録の受付は<br class="md:hidden" />終了しました
       </h1>
-      <p class="text-lg md:text-xl text-[var(--color-text-secondary)] mb-8 max-w-2xl mx-auto">
-        動画を巻き戻してコードを確認する手間を、コピペ可能なテキストで解消。Udemyコースと併用することで、学習速度が格段にアップします。
+      <p class="mb-10">
+        ご興味をお持ちいただき、ありがとうございます。申し訳ありませんが、新しくご登録いただくことはできません。
       </p>
-      <a
-        href="#register"
-        class="inline-block px-8 py-4 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-semibold rounded-lg transition-colors text-lg"
-      >
-        今すぐウェブマニュアルを手に入れる
-      </a>
-      <div class="mt-12 pt-8 border-t border-[var(--color-border)] grid grid-cols-3 gap-8 max-w-md mx-auto">
-        {stats.map((stat) => (
-          <div>
-            <p class="text-2xl md:text-3xl font-bold text-[var(--color-text)]">{stat.value}</p>
-            <p class="text-sm text-[var(--color-text-muted)]">{stat.label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
-  <!-- Section 2: Problem (gray-50) -->
-  <section class="py-16 md:py-24 bg-gray-50">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl md:text-3xl font-bold text-center text-[var(--color-text)] mb-12">
-        動画学習、こんな経験ありませんか？
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {painPoints.map((point) => (
-          <div class="bg-white rounded-lg border border-[var(--color-border)] p-6">
-            <div class="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center mb-4">
-              {point.icon === 'rewind' && (
-                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z" />
-                </svg>
-              )}
-              {point.icon === 'clipboard' && (
-                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                </svg>
-              )}
-              {point.icon === 'search' && (
-                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              )}
-            </div>
-            <p class="text-[var(--color-text-secondary)]">{point.text}</p>
-          </div>
-        ))}
+      <div class="rounded-lg bg-[var(--color-accent-light)] p-6 md:p-8 mb-6">
+        <h2 class="text-xl font-bold text-[var(--color-text)] mb-3">登録済みの方</h2>
+        <p class="mb-6">これまでどおりご覧いただけます。登録したメールアドレスでログインしてください。</p>
+        <a
+          href="/learn/"
+          class="block sm:inline-block text-center px-8 py-4 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-semibold rounded-lg transition-colors"
+        >
+          ログインしてマニュアルを見る
+        </a>
       </div>
-    </div>
-  </section>
 
-  <!-- Section 3: Solution (white) -->
-  <section class="py-16 md:py-24 bg-white">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl md:text-3xl font-bold text-center text-[var(--color-text)] mb-12">
-        テキストマニュアルで解決
-      </h2>
-      <div class="space-y-16">
-        {features.map((feature, i) => (
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div class={i % 2 === 1 ? 'md:order-2' : ''}>
-              <h3 class="text-xl font-bold text-[var(--color-text)] mb-3">{feature.title}</h3>
-              <p class="text-[var(--color-text-secondary)]">{feature.description}</p>
-            </div>
-            <div class={i % 2 === 1 ? 'md:order-1' : ''}>
-              <img src={feature.image} alt={feature.title} class="w-full rounded-lg border border-[var(--color-border)]" loading="lazy" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Curriculum (gray-50) -->
-  <section class="py-16 md:py-24 bg-gray-50">
-    <div class="max-w-3xl mx-auto px-6">
-      <h2 class="text-2xl md:text-3xl font-bold text-center text-[var(--color-text)] mb-4">
-        Udemyコースに対応した全{sections.length}セクション
-      </h2>
-      <p class="text-center text-[var(--color-text-muted)] mb-10">
-        {sections.length}セクション・全{totalLectures}レクチャー
+      <p class="text-sm">
+        ログインできないときは、<a href="/contact/" class="text-[var(--color-accent)] underline">お問い合わせ</a>からお知らせください。
       </p>
-      <div class="space-y-3">
-        {sections.map((section) => (
-          <div class="bg-white rounded-lg border border-gray-200 px-5 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-4">
-              <span class="text-sm font-bold text-[var(--color-accent)] bg-[var(--color-accent-light)] w-8 h-8 rounded-full flex items-center justify-center shrink-0">
-                {section.module}
-              </span>
-              <span class="font-medium text-[var(--color-text)]">{section.title}</span>
-            </div>
-            <span class="text-sm text-[var(--color-text-muted)] shrink-0">{section.lectures}レクチャー</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: Registration Flow (white) -->
-  <section class="py-16 md:py-24 bg-white">
-    <div class="max-w-4xl mx-auto px-6">
-      <h2 class="text-2xl md:text-3xl font-bold text-center text-[var(--color-text)] mb-12">
-        かんたん3ステップで受講開始
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {registrationSteps.map((step) => (
-          <div class="text-center">
-            <div class="w-14 h-14 rounded-full bg-[var(--color-accent)] text-white text-xl font-bold flex items-center justify-center mx-auto mb-4">
-              {step.number}
-            </div>
-            <h3 class="font-semibold text-[var(--color-text)] mb-2">{step.title}</h3>
-            <p class="text-sm text-[var(--color-text-secondary)]">{step.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 6: CTA + Form (gray-50) -->
-  <section id="register" class="py-16 md:py-24 bg-gray-50">
-    <div class="max-w-2xl mx-auto px-6 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold text-[var(--color-text)] mb-4">
-        今すぐウェブマニュアルを手に入れる
-      </h2>
-      <p class="text-[var(--color-text-secondary)] mb-8">
-        メールアドレスを登録するだけで、全{totalLectures}レクチャーにアクセスできます。
-      </p>
-      <CourseRegistrationForm client:load signupPageSlug="elementor-manual" />
     </div>
   </section>
 </BaseLayout>
