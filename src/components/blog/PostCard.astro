@@ -15,10 +15,10 @@ const { post, featured = false } = Astro.props;
   </div>
   <div class="mt-4">
     <div class="flex items-center gap-3 text-sm">
-      <span class="font-semibold text-violet-700">{post.topic}</span>
+      <span class="font-semibold text-[var(--color-accent)]">{post.topic}</span>
       <time datetime={post.date} class="text-neutral-600 tabular-nums">{post.date.replaceAll('-', '.')}</time>
     </div>
-    <h2 class:list={['mt-2 font-bold leading-relaxed text-neutral-900 group-hover:text-violet-700', featured ? 'text-xl lg:text-2xl' : 'text-lg']}>
+    <h2 class:list={['mt-2 font-bold leading-relaxed text-neutral-900 group-hover:text-[var(--color-accent)]', featured ? 'text-xl lg:text-2xl' : 'text-lg']}>
       {post.title}
     </h2>
     {featured && <p class="mt-3 text-sm leading-7 line-clamp-3">{post.description}</p>}
