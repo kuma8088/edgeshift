@@ -16,7 +16,7 @@ const markAt = post.mark ? post.title.indexOf(post.mark) : post.title.length;
 const before = post.title.slice(0, markAt);
 const after = post.title.slice(markAt + (post.mark?.length ?? 0));
 let section = 0;
-// The numbers and dots are drawn by CSS from data-stop, so the heading text stays as written.
+// The numbers are drawn by CSS from data-stop, so the heading text stays as written.
 const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
   section++;
   const stop = stops.findIndex(item => item.place + 1 === section);
@@ -27,13 +27,13 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
 <BaseLayout title={post.title} description={post.description} image={post.cover} ogType="article">
   <article>
     <header class="head">
-      <div class="lane pt-10 md:pt-14">
-        <a class="back text-sm font-medium text-[var(--color-accent)] hover:underline" href="/blog/">← ブログ一覧</a>
-        <div class="wide mt-8 flex gap-4 text-sm">
+      <div class="lane pt-10 pb-9 md:pt-14">
+        <a class="text-sm font-medium text-[var(--color-accent)] hover:underline" href="/blog/">← ブログ一覧</a>
+        <div class="mt-8 flex gap-4 text-sm">
           <span class="font-semibold text-[var(--color-accent)]">{post.topic}</span>
           <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
         </div>
-        <h1 class="wide mt-3 text-2xl leading-normal md:text-4xl md:leading-normal">{before}{post.mark && <mark>{post.mark}</mark>}{after}</h1>
+        <h1 class="mt-3 text-2xl leading-normal md:text-4xl md:leading-normal">{before}{post.mark && <mark>{post.mark}</mark>}{after}</h1>
         {stops.length > 0 ? (
           <nav class="turn stops" aria-label="この記事の主な見出し">
             <ol>
@@ -49,7 +49,7 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
         ) : <div class="turn"></div>}
       </div>
     </header>
-    <div class="lane road pt-8 md:pt-11">
+    <div class="lane pt-8 pb-6 md:pt-11">
       <img class="w-full rounded-xl" src={post.cover} alt={post.alt} width="1280" height="720" />
       {post.revision && (
         <aside class="mt-7 rounded-lg border-l-4 border-[var(--color-accent)] bg-[var(--color-accent-light)] px-5 py-4 text-neutral-800" aria-label="記事の更新情報">
@@ -90,11 +90,11 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
   )}
 </BaseLayout>
 <style>
-  /* One road: in from the right under the title, down the left of the text, round at the end.
-     --road-x is where it runs, measured from the left edge of the lane (the column of text). */
+  /* One road in the head: in from the right under the title, down past the numbers, round at the last one.
+     Its left edge is the left edge of the text, and the article below has the same margin on both sides. */
   article {
     --road-w: 26px;
-    --road-x: 12px;
+    --road-gap: 18px;
     --dot: 22px;
     overflow-x: clip;
   }
@@ -102,69 +102,83 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
     position: relative;
     max-width: 48rem;
     margin-inline: auto;
-    padding-inline: 56px 20px;
+    padding-inline: 20px;
   }
   .head { background: var(--color-ground); }
   .head time { color: var(--color-text); }
-  .head .back, .head .wide { margin-left: -36px; }
   .head h1 { word-break: auto-phrase; }
   .head mark { white-space: nowrap; }
   .turn {
     position: relative;
     margin-top: 1.5rem;
-    min-height: 3.5rem;
+    min-height: var(--road-w);
   }
+  /* The turn itself. Each item below draws its own piece, and the last piece stops at its number. */
   .turn::before {
     content: '';
     position: absolute;
     top: 0;
-    bottom: 0;
-    left: calc(var(--road-x) - 56px);
+    left: 0;
     right: -100vw;
+    height: calc(var(--road-w) + 24px);
     border: solid var(--color-accent);
     border-width: var(--road-w) 0 0 var(--road-w);
     border-top-left-radius: calc(var(--road-w) * 1.8);
     pointer-events: none;
   }
-  .stops { padding: calc(var(--road-w) + 20px) 0 1.25rem; }
-  .stops li { line-height: 1.5; }
-  /* --first-line: from the top of the box to the middle of its first line, where the number sits */
-  .stops a { --first-line: calc(.6rem + .75rem); position: relative; display: block; padding-block: .6rem; color: var(--color-accent); word-break: auto-phrase; }
-  .stops a:hover { text-decoration: underline; text-underline-offset: .2em; }
-  .road::before {
+  .stops li::before {
     content: '';
     position: absolute;
-    top: -1px;
-    bottom: 0;
-    left: var(--road-x);
+    top: 0;
+    bottom: -1px;
+    left: calc(0px - var(--road-w) - var(--road-gap));
     width: var(--road-w);
     background: var(--color-accent);
+  }
+  .stops li:last-child::before {
+    bottom: auto;
+    height: calc(1.35rem + var(--road-w) / 2);
     border-radius: 0 0 99px 99px;
   }
-  .road { padding-bottom: 1.5rem; }
+  /* An article with no headings to show: a straight road that ends round. */
+  .turn:empty::before { height: var(--road-w); border-left-width: 0; border-radius: 99px 0 0 99px; }
+  .stops { padding: calc(var(--road-w) + 20px) 0 0 calc(var(--road-w) + var(--road-gap)); }
+  .stops li { position: relative; line-height: 1.5; }
+  .stops a { position: relative; display: block; padding-block: .6rem; color: var(--color-accent); word-break: auto-phrase; }
+  .stops a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
-  /* Numbers on the road. The empty text after the slash keeps them from being read aloud. */
-  .stops a::before, .entry :global(h2)::before {
+  /* The same numbers on the road and in the headings. The empty text after the slash keeps them from being read aloud. */
+  .stops a::before, .entry :global(h2[data-stop])::before {
     content: attr(data-stop);
     content: attr(data-stop) / '';
-    position: absolute;
-    left: calc(var(--road-x) + (var(--road-w) - var(--dot)) / 2 - 56px);
-    top: calc(var(--first-line) - var(--dot) / 2);
-    display: grid;
+    display: inline-grid;
     place-items: center;
     width: var(--dot);
     height: var(--dot);
     border-radius: 50%;
-    background: var(--color-white);
-    color: var(--color-accent);
-    font-size: calc(var(--dot) * .6);
     font-weight: 900;
     line-height: 1;
   }
+  .stops a::before {
+    position: absolute;
+    top: calc(1.35rem - var(--dot) / 2); /* the middle of the first line */
+    left: calc((var(--road-w) - var(--dot)) / 2 - var(--road-w) - var(--road-gap));
+    background: var(--color-white);
+    color: var(--color-accent);
+    font-size: calc(var(--dot) * .6);
+  }
+  /* In the text the number sits at the start of the line, so the second line returns to the margin. */
+  .entry :global(h2[data-stop])::before {
+    --dot: 1.35em;
+    margin-right: .4em;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: .82em;
+    vertical-align: .02em;
+  }
   .entry { overflow-wrap: anywhere; --tw-prose-body: var(--color-text); --tw-prose-bold: var(--color-text); --tw-prose-headings: var(--color-accent); --tw-prose-links: var(--color-accent); --tw-prose-pre-bg: var(--color-accent); }
-  .entry :global(h2) { --first-line: 1.05rem; position: relative; scroll-margin-top: 6rem; font-size: 1.4rem; line-height: 1.5; word-break: auto-phrase; }
-  .entry :global(h2:not([data-stop])) { --dot: 10px; }
-  .stops a[data-answer]::before, .entry :global(h2[data-answer])::before { background: var(--color-mark); }
+  .entry :global(h2) { scroll-margin-top: 6rem; font-size: 1.4rem; line-height: 1.5; word-break: auto-phrase; }
+  .stops a[data-answer]::before, .entry :global(h2[data-answer])::before { background: var(--color-mark); color: var(--color-accent); }
   .entry :global(h3) { line-height: 1.6; }
   .entry :global(iframe) { width: 100%; aspect-ratio: 16/9; border-radius: .75rem; }
   .entry :global(figure) { overflow-x: auto; }
@@ -175,19 +189,13 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
   .entry :global(code)::before, .entry :global(code)::after { content: none; }
   .entry :global(a) { text-underline-offset: .2em; }
   @media print {
-    .turn::before, .road::before { display: none; }
+    .turn { break-inside: avoid; }
+    .stops li::before, .stops a::before, .entry :global(h2[data-stop])::before { print-color-adjust: exact; }
   }
   @media (min-width: 768px) {
-    .entry :global(h2) { --first-line: 1.3125rem; font-size: 1.75rem; }
+    .entry :global(h2) { font-size: 1.75rem; }
   }
-  /* From here there is room for the road outside the column of text. */
   @media (min-width: 1024px) {
-    article { --road-w: 44px; --road-x: -84px; --dot: 34px; }
-    .lane { padding-inline: 20px; }
-    .head .back, .head .wide { margin-left: 0; }
-    .turn::before { left: calc(var(--road-x) - 20px); }
-    .stops a::before, .entry :global(h2)::before {
-      left: calc(var(--road-x) + (var(--road-w) - var(--dot)) / 2 - 20px);
-    }
+    article { --road-w: 44px; --road-gap: 28px; --dot: 34px; }
   }
 </style>

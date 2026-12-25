@@ -33,7 +33,7 @@ for (const post of posts) {
   for (const [, id] of page.matchAll(/href="#(section-\d+)"/g)) {
     assert.ok(page.includes('id="' + id + '"'), post.slug);
   }
-  // The road: each number at the top leads to the heading with the same number.
+  // The road in the head: each number leads to the heading with the same number.
   const top = page.split('aria-label="この記事の主な見出し"')[1]?.split('</nav>')[0] ?? '';
   const stops = [...top.matchAll(/href="#(section-\d+)" data-stop="(\d)"( data-answer)?/g)];
   const count = stops.length; // 0 when an article has fewer than two headings to choose from
