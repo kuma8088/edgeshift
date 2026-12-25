@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Content } from '../../legal/google-api.md';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Google API の使い方"
+  description="EdgeShift の運営者が、YouTube とサイトの運営、バックアップに Google の API をどう使い、情報をどう扱っているかを説明します。"
+>
+  <section class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <h1 class="text-3xl font-bold text-[var(--color-text)] mb-10">Google API の使い方</h1>
+      <div class="prose max-w-none">
+        <Content />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
