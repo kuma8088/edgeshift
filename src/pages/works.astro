@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ZennArticles } from '../components/zenn';
+import Phrase from '../components/Phrase.astro';
+import { certifications } from '../data/certifications';
+
+// Fetch Zenn RSS feed server-side to avoid CORS issues
+const ZENN_RSS_URL = 'https://zenn.dev/kuma8088/feed';
+let zennRssXml: string | null = null;
+
+try {
+  const response = await fetch(ZENN_RSS_URL);
+  if (response.ok) {
+    zennRssXml = await response.text();
+  } else {
+    console.error(`Failed to fetch Zenn RSS: ${response.status}`);
+  }
+} catch (error) {
+  console.error('Error fetching Zenn RSS:', error);
+}
+
+const projects: { title: string; subtitle: string; description: string; tags: string[]; image: string; github?: string }[] = [
+  {
+    title: 'ウェブシステム基盤|（オンプレ・|クラウド|ハイブリッド型）',
+    subtitle: '自前エックスサーバー環境（WP＋メールサーバ機能）',
+    description: 'オンプレミス（Dell WorkStation）と Cloudflare/AWS を組み合わせたハイブリッド構成。WordPress 17サイトとメールサーバーを Docker で運用。Cloudflare Tunnel でポート開放不要のセキュア公開、Tailscale VPN でゼロトラストアクセスを実現。月額約150円で運用。',
+    tags: ['Docker', 'Cloudflare', 'Tailscale', 'WordPress', 'Postfix', 'FastAPI', 'AWS S3'],
+    image: '/images/portfolio/dell-architecture.png',
+  },
+  {
+    title: 'LINE・ブラウザ|ハイブリッド型|食事管理アプリ',
+    subtitle: 'LINEで食事カロリーを管理するヘルスチェックアプリ',
+    description: 'LINE と Web の両方から利用できる食事記録・栄養管理アプリ。AWS サーバーレスアーキテクチャにより、月額数ドルでの運用を実現。Cognito による認証、Bedrock AI による栄養アドバイス機能を搭載。',
+    tags: ['AWS Lambda', 'DynamoDB', 'Cognito', 'Bedrock', 'React', 'Terraform'],
+    image: '/images/portfolio/meal-architecture-aws.png',
+    github: 'https://github.com/kuma8088/meal-management-app',
+  },
+  {
+    title: 'AI駆動|定型問い合わせ|自動回答システム',
+    subtitle: '生成AI機能と連携したお問い合わせ自動回答システム',
+    description: 'Step Functions によるワークフロー自動化システム。問い合わせの受付から処理、通知までを完全自動化。状態管理とリトライ処理により、高い信頼性を確保。Terraform モジュール化により再利用性を向上。',
+    tags: ['Step Functions', 'Lambda', 'DynamoDB', 'SNS', 'Terraform'],
+    image: '/images/portfolio/inquiry-architecture-aws.png',
+    github: 'https://github.com/kuma8088/inquirysystem',
+  },
+  {
+    title: 'スタートアップ向け|顧客獲得型|ホームページ',
+    subtitle: 'サーバレスをフル活用したスタートアップ向けウェブサイト',
+    description: 'Cloudflare Pages + Workers によるエッジファースト配信基盤。グローバル300+拠点からの配信で50ms以下のレイテンシを実現。Astro による静的サイト生成と、Workers によるエッジコンピューティングを組み合わせた次世代アーキテクチャ。',
+    tags: ['Cloudflare', 'Astro', 'TypeScript', 'Workers', 'Terraform'],
+    image: '/images/portfolio/edge-architecture.png',
+    github: 'https://github.com/kuma8088/edgeshift',
+  },
+  {
+    title: 'Slack通知機能付き|AWS統合監視基盤',
+    subtitle: 'AWS Well-Architected Framework準拠の統合監視インフラ',
+    description: 'CloudWatch、X-Ray、SNS、Slackを統合し、32個のアラームで3段階（Critical/Warning/Info）の重要度分離を実現。Anomaly Detectionによる動的閾値、7つのランブックでインシデント対応を標準化。月額約$7で運用。',
+    tags: ['CloudWatch', 'X-Ray', 'SNS', 'Slack', 'Terraform', 'Well-Architected'],
+    image: '/images/portfolio/observability-architecture.png',
+    github: 'https://github.com/kuma8088/aws-observability-incident-response',
+  },
+];
+
+// Titles carry "|" where they may break (see Phrase.astro).
+const plain = (title: string) => title.replaceAll('|', '');
+
+const skillCategories = [
+  {
+    title: 'インフラ・ネットワーク',
+    subtitle: 'Infrastructure',
+    icon: 'server',
+    items: [
+      { name: 'Webサーバ・メールサーバ', description: 'Nginx / Postfix / Dovecot の構築・運用' },
+      { name: 'ネットワーク設計', description: 'WAN/LAN/VPN/ファイアウォールの設計・導入' },
+      { name: 'セキュリティ', description: 'DMARC/DKIM/SPF・証明書管理・脆弱性対策' },
+      { name: 'コンテナ運用', description: 'Docker / ECS Fargate によるサービス運用' },
+    ],
+  },
+  {
+    title: 'クラウド・開発',
+    subtitle: 'Cloud & Development',
+    icon: 'cloud',
+    items: [
+      { name: 'AWS サーバーレス', description: 'Lambda / DynamoDB / Step Functions / Bedrock' },
+      { name: 'Infrastructure as Code', description: 'Terraform によるマルチクラウド構成管理' },
+      { name: 'AI 駆動開発', description: 'Claude Code / Bedrock RAG を活用した開発効率化' },
+      { name: 'ソリューション設計', description: 'コスト最適化を考慮したアーキテクチャ設計' },
+    ],
+  },
+  {
+    title: 'ビジネス',
+    subtitle: 'Business & Marketing',
+    icon: 'briefcase',
+    items: [
+      { name: '要件定義・設計', description: '顧客課題のヒアリングから技術要件への落とし込み' },
+      { name: '法人営業・プリセールス', description: '大手SIer・外資系ITベンダーでの提案活動経験' },
+      { name: 'Webマーケティング', description: 'WordPress・海外SaaSでMA自動化を実装・コンサル' },
+      { name: 'プロジェクト推進', description: 'Lean Six Sigma手法による業務改善・効率化' },
+    ],
+  },
+];
+
+---
+
+<BaseLayout
+  title="構築事例"
+  description="自宅のサーバー、AWS、Cloudflareを使って個人で作ったシステムの構成図と公開しているコード、扱ってきた技術、資格、Zennの技術記事をまとめています。"
+>
+  <!-- Portfolio Section (Gray) -->
+  <section id="portfolio" class="phrase py-16 md:py-24 bg-[var(--color-accent-light)]">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="mb-12">
+        <h1 class="text-[1.75rem] leading-snug md:text-[2.6rem] mb-5">構築事例</h1>
+        <p class="text-base text-[var(--color-text)] leading-8 max-w-3xl">
+          個人開発の手始めは、XserverやGoogleの容量不足課金が嫌だったので自宅にLinux環境を作ってWordPress環境とメールサーバ環境をマイグレ（移管）したことです。最初でしたがアプリケーション開発だけでなくネットワーク、セキュリティと色々と気を遣いながら構築して今も安定稼働しています。その後はサーバレスで構築できる限り業務で使えるものをバンバン作っていきます。
+        </p>
+      </div>
+      <div class="space-y-8">
+        {projects.map((project, index) => (
+          <article class="group bg-white rounded-lg overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-accent)]/50 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class={`grid md:grid-cols-2 gap-0 ${index % 2 === 1 ? 'md:direction-rtl' : ''}`}>
+              <!-- Content -->
+              <div class={`min-w-0 p-6 md:p-8 flex flex-col ${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
+                <div class="flex items-start justify-between gap-4 mb-5">
+                  <div>
+                    <h2 class="text-xl font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                      <Phrase text={project.title} />
+                    </h2>
+                    <p class="mt-2 text-sm text-[var(--color-text-muted)]">{project.subtitle}</p>
+                  </div>
+                  <span class="text-sm text-[var(--color-text-muted)] font-mono">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <p class="text-base text-[var(--color-text-secondary)] mb-6 leading-8 flex-grow">
+                  {project.description}
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  {project.tags.map((tag) => (
+                    <span class="text-xs bg-[var(--color-accent-light)] text-[var(--color-text)] px-3 py-1 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {project.github && <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-base font-bold text-[var(--color-accent)] underline underline-offset-4 w-fit"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                  View on GitHub
+                </a>}
+              </div>
+              <!-- Architecture Diagram -->
+              <div class={`flex min-w-0 bg-white p-6 md:p-8 items-center justify-center border-[var(--color-border)] ${index % 2 === 1 ? 'md:order-1 md:border-r' : 'md:order-2 md:border-l'}`}>
+                <button type="button" data-zoom={project.image} data-title={plain(project.title)} class="w-full cursor-zoom-in transition-opacity hover:opacity-90" aria-label={`${plain(project.title)}の構成図を大きく見る`}>
+                  <img src={project.image} alt={`${plain(project.title)}の構成図`} loading="lazy" class="h-auto w-full object-contain" />
+                  <span class="mt-3 block text-sm font-bold text-[var(--color-accent)] underline underline-offset-4">図を大きく見る</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section (White) -->
+  <section id="skills" class="phrase py-16 md:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-2xl md:text-[1.9rem] mb-3">EdgeShiftの提供価値</h2>
+      <p class="text-[var(--color-text-muted)] mb-8">技術スタックとビジネス経験</p>
+
+      <!-- Introduction -->
+      <div class="mb-12">
+        <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-6">
+          新卒でSIer営業からスタートしてこれまでさまざまな経験を積み重ねてきました。個人的な強みとしては以下の3点に集約されます。
+        </p>
+
+        <div class="space-y-4 mb-6">
+          <div class="flex gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] flex items-center justify-center text-sm font-semibold">1</span>
+            <div>
+              <span class="font-semibold text-[var(--color-text)]">顧客視点の伴走力：</span>
+              <span class="text-[var(--color-text-secondary)]">営業やマーケティング経験を通して相手の立場に立って「何が課題か、どうするのが最善か」を徹底的に考えることでクライアントとのコミュニケーションが円滑になり良き相談者として寄り添えること</span>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] flex items-center justify-center text-sm font-semibold">2</span>
+            <div>
+              <span class="font-semibold text-[var(--color-text)]">技術俯瞰力：</span>
+              <span class="text-[var(--color-text-secondary)]">技術的にも活動の中心はIT業界であったため、基礎的な技術的知識をバックグラウンドにしつつ、全体的な技術的な視座を持ちながら要件ヒアリング、設計、構築を行うことができること</span>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] flex items-center justify-center text-sm font-semibold">3</span>
+            <div>
+              <span class="font-semibold text-[var(--color-text)]">最新技術への探究心：</span>
+              <span class="text-[var(--color-text-secondary)]">最新技術に興味関心が高いため、率先して海外から情報を取り込み、自らも手を動かして実装可能性を探る探究心があること</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-6">
+          つまり、営業・マーケティング経験で培ったクライアント視点のコミュニケーション力と、IT業界での活動を通じて得た技術的バックグラウンドを活かし、要件定義から設計・構築まで俯瞰的に対応しながら、最新技術を海外から積極的に取り込み自ら実装検証する探究心を持って課題解決に取り組むことができます。
+        </p>
+
+        <p class="text-base text-[var(--color-text-secondary)] leading-relaxed">
+          ビジネス領域や技術スタックに関しては以下の通り価値をご提供できるものと考えています。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        {skillCategories.map((category) => (
+          <div class="bg-white rounded-xl p-6 md:p-7 border border-[var(--color-border)] h-full">
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-6 border-b border-[var(--color-border)] pb-5">
+              <div class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
+                {category.icon === 'server' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+                  </svg>
+                )}
+                {category.icon === 'cloud' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                  </svg>
+                )}
+                {category.icon === 'briefcase' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                )}
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-[var(--color-text)]">{category.title}</h3>
+                <p class="text-xs text-[var(--color-text-muted)] uppercase tracking-wider">{category.subtitle}</p>
+              </div>
+            </div>
+
+            <!-- Items -->
+            <div class="space-y-4">
+              {category.items.map((item) => (
+                <div class="border-l-2 border-[var(--color-border)] pl-4">
+                  <p class="text-base font-medium text-[var(--color-text)]">{item.name}</p>
+                  <p class="text-sm text-[var(--color-text-muted)] mt-1">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Certifications -->
+      <div class="mt-16">
+        <h3 class="text-xl mb-6">Certifications</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {certifications.map((cert) => (
+            <div class="bg-white rounded-xl p-6 border border-[var(--color-border)] flex items-center gap-4">
+              <div class="w-20 h-20 flex-shrink-0 flex items-center justify-center">
+                <img
+                  src={cert.image}
+                  alt={cert.name}
+                  class="max-w-full max-h-full object-contain"
+                />
+              </div>
+              <div>
+                <p class="text-base font-medium text-[var(--color-text)]">{cert.shortName}</p>
+                <p class="text-sm text-[var(--color-text-muted)] mt-1">{cert.name}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zenn articles: heading comes from the component -->
+  <ZennArticles client:load rssXml={zennRssXml} />
+
+  <!-- Diagram, enlarged. The browser handles Esc and the focus. -->
+  <dialog id="zoom" class="m-auto max-h-[95vh] max-w-[95vw] cursor-zoom-out rounded-lg bg-white p-4 backdrop:bg-black/90">
+    <form method="dialog" class="mb-3 flex items-center justify-between gap-6">
+      <p id="zoom-title" class="font-bold text-[var(--color-text)]"></p>
+      <button class="shrink-0 rounded border border-[var(--color-accent)] px-4 py-2 font-bold text-[var(--color-accent)]">閉じる</button>
+    </form>
+    <!-- On a phone the diagram keeps its size and scrolls inside the box. -->
+    <div class="max-h-[75vh] overflow-auto"><img id="zoom-image" alt="" class="max-w-none md:max-h-[75vh] md:max-w-full md:object-contain" /></div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById('zoom') as HTMLDialogElement;
+  const image = document.getElementById('zoom-image') as HTMLImageElement;
+  const title = document.getElementById('zoom-title')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach(button => button.addEventListener('click', () => {
+    image.src = button.dataset.zoom!;
+    image.alt = button.dataset.title + 'の構成図';
+    title.textContent = button.dataset.title!;
+    dialog.showModal();
+  }));
+  // Anywhere but the form closes it, like the picture viewer before.
+  dialog.addEventListener('click', event => {
+    if (!(event.target as Element).closest('form')) dialog.close();
+  });
+</script>

@@ -1,0 +1,13 @@
+---
+// Breaks Japanese only at the "|" marks. Safari and Firefox have no word-break: auto-phrase.
+interface Props {
+  text: string;
+  /** Words to put on grass green. */
+  mark?: string;
+}
+const { text, mark = '' } = Astro.props;
+if (!text.includes(mark)) throw new Error(`"${mark}" is not in "${text}"`);
+const [before, ...after] = mark ? text.split(mark) : [text];
+const parts = (value: string) => value.split('|');
+---
+<span class="keep">{parts(before).map((part, i) => <Fragment>{i > 0 && <wbr />}{part}</Fragment>)}{mark && <mark>{mark}</mark>}{parts(after.join(mark)).map((part, i) => <Fragment>{i > 0 && <wbr />}{part}</Fragment>)}</span>

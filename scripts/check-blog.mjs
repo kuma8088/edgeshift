@@ -60,7 +60,7 @@ assert.ok(hidden.includes('/admin/') && hidden.includes('/auth/login/'));
 for (const path of [...hidden, '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/', '/courses/elementor-manual/']) {
   assert.ok(!listed.has(path), 'should not be in the sitemap: ' + path);
 }
-for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/shop/', '/newsletter/archive/']) {
+for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/shop/', '/newsletter/archive/', '/works/', '/about/', '/notedock/', '/polaris-planner/']) {
   assert.ok(listed.has(path), 'missing from the sitemap: ' + path);
 }
 // The old course takes no new registrations: no form on its page, and nothing on the site calls the register endpoint.

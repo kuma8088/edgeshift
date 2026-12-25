@@ -1,0 +1,35 @@
+---
+import Phrase from '../Phrase.astro';
+import { copy } from '../../data/copy';
+import { plugins } from '../../data/plugins';
+---
+
+<section id="plugins" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-2xl md:text-[1.9rem]"><Phrase text={copy.plugins_h2} /></h2>
+    <p class="mt-4 max-w-3xl leading-8 text-[var(--color-text)]">{copy.plugins_lead}</p>
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {plugins.map(plugin => (
+        <article class="flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-white">
+          <figure>
+            <img {...plugin.row} loading="lazy" class="aspect-[900/640] w-full border-b border-[var(--color-border)] object-cover" />
+            <figcaption class="px-6 pt-3 text-sm text-[var(--color-text)] md:px-8">{plugin.note}</figcaption>
+          </figure>
+          <div class="flex flex-1 flex-col px-6 pt-6 pb-8 md:px-8">
+            <p class="text-sm font-bold text-[var(--color-accent)]">{plugin.kind}</p>
+            <h3 class="mt-1 text-2xl md:text-3xl">{plugin.name}</h3>
+            <p class="mt-3 text-lg font-bold leading-8 text-[var(--color-text)]"><Phrase text={plugin.catch} /></p>
+            <p class="mt-3 leading-8 text-[var(--color-text)]">{plugin.body}</p>
+            <ul class="mt-5 list-disc space-y-1.5 pl-5 text-sm leading-6 text-[var(--color-text)] marker:text-[var(--color-accent)]">
+              {plugin.facts.map(fact => <li>{fact}</li>)}
+            </ul>
+            <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-8">
+              <a href={plugin.path} class="rounded bg-[var(--color-accent)] px-6 py-3.5 font-bold text-white hover:bg-[var(--color-accent-hover)]">{plugin.name}を詳しく見る</a>
+              <a href={plugin.repo} target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--color-accent)] underline underline-offset-4">GitHubで見る</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

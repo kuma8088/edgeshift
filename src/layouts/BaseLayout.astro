@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { copy } from '../data/copy';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import textFont from '../assets/fonts/400-core.woff2?url';
@@ -14,7 +15,7 @@ interface Props {
 
 const {
   title,
-  description = 'EdgeShift - DXでビジネスのエッジを変化させる',
+  description = copy.home_desc,
   image = '/og-image.png',
   ogType = 'website'
 } = Astro.props;

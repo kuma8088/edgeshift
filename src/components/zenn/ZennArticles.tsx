@@ -53,12 +53,12 @@ export function ZennArticles({ rssXml }: ZennArticlesProps) {
   };
 
   return (
-    <section id="blog" className="py-24 bg-[var(--color-bg-tertiary)]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="blog" className="py-16 md:py-24 bg-[var(--color-accent-light)]">
+      <div className="max-w-5xl mx-auto px-6">
         {/* Section header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[var(--color-text)] mb-4">Blog</h2>
-          <p className="text-[var(--color-text-secondary)] max-w-3xl mx-auto">
+        <div className="mb-10">
+          <h2 className="text-2xl md:text-[1.9rem] mb-4">Zennの技術記事</h2>
+          <p className="leading-8 text-[var(--color-text)] max-w-3xl">
             技術ブログで発信している記事の一覧です。AWS、インフラ、開発手法などについて書いています。
           </p>
         </div>

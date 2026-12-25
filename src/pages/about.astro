@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { certifications } from '../data/certifications';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="プロフィール"
+  description="EdgeShiftの経歴、個人開発を始めたきっかけ、所持資格を紹介します。IT企業の営業から始めて、今はネットワークとセキュリティのセールスエンジニアをしています。"
+>
+  <!-- About Section (White) -->
+  <section id="about" class="py-16 md:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-[240px_1fr] gap-12">
+        <!-- Left: Image -->
+        <div class="flex justify-center md:justify-start">
+          <div class="w-48 h-48 md:w-56 md:h-56 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] overflow-hidden">
+            <img
+              src="/images/profile.webp"
+              alt="プロフィールのイラスト"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div>
+          <h1 class="text-[1.75rem] leading-snug md:text-[2.6rem] mb-5">ご挨拶</h1>
+          <div class="w-full h-px bg-[var(--color-border)] mb-8"></div>
+
+          <!-- 経歴概要 -->
+          <div class="mb-8">
+            <h2 class="text-base font-bold text-[var(--color-text)] mb-3">【経歴概要】</h2>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-4">
+              大手SIerでの法人営業を皮切りに、外資系ITベンダーでのサプライチェーン改善、
+              EC物流拠点の立ち上げ、自社でのEC・Webマーケティング事業運営を経験。
+              現在はセールスエンジニアとしてネットワーク・セキュリティ製品の提案・設計・構築を担当しています。
+            </p>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed">
+              基本的に今まではIT企業で非エンジニア畑でしたが、15年前からビジネスとしてWordPressを使い続けており、ウェブデザインやマーケティングに自社だけでなくお客様の環境構築やコンサルティングも行ってきました。そして、5年前からエンジニア職となり、インフラから技術に携わっています。
+            </p>
+          </div>
+
+          <!-- 資格取得をきっかけに個人開発へ傾注 -->
+          <div class="mb-8">
+            <h2 class="text-base font-bold text-[var(--color-text)] mb-3">【資格取得をきっかけに個人開発へ傾注】</h2>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-4">
+              昨年、今更ながらCCNAを取得しテクノロジーの面白さにハマり、それ以降は各種インフラ資格を取りながら同時に自宅に環境を作って実践を積み重ねるようになりました。今では、寝るより食べるより開発業務に取り組んでいます。
+            </p>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-4">
+              特にAWSを中心としたクラウドは進化を続けており、クラウドやサーバーレス技術を積み重ねることでいろんなお客様のシステム的な課題と同時にコスト的な課題も解決できるのでは？と感じています。
+            </p>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed">
+              さらに最近ではClaude Code、Codex、Gemini、CursorなどAIを使った開発支援ツールが急速に発達してきています。私はClaude Codeを中心に、開発言語のプロにならなくても動くコードが書けて、実装して、運用可能なシステムが構築できる時代になったと確信しているので、バイブコーディングではない、しっかりした開発ができるように日々少しずつ経験を積み重ねています。
+            </p>
+          </div>
+
+          <!-- 所持資格 -->
+          <div class="mb-8">
+            <h2 class="text-base font-bold text-[var(--color-text)] mb-3">【所持資格】</h2>
+            <div class="flex flex-wrap gap-2">
+              {certifications.map((cert) => (
+                <span class="text-sm bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] px-3 py-1.5 rounded border border-[var(--color-border)]">
+                  {cert.shortName}
+                </span>
+              ))}
+              <span class="text-sm bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] px-3 py-1.5 rounded border border-[var(--color-border)]">
+                Lean Six Sigma Green Belt
+              </span>
+            </div>
+          </div>
+
+          <!-- 本格的なDX時代に -->
+          <div class="mb-8">
+            <h2 class="text-base font-bold text-[var(--color-text)] mb-3">【本格的なDX時代に】</h2>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-4">
+              数年前からずっとDXというワードだけ一人歩きしてましたよね。何でもかんでもDXの範疇に入ってしまうものですから、Google Workspaceを利用しただけでDXに取り組んでいる！なんて思っている人もいたとか。
+            </p>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-4">
+              でも違いますよね。DXとは、デジタル技術やデータを活用してビジネスのプロセスを刷新し、自社だけでなく顧客も満足させて売上や利益を高めていくことです。ただ、実際にDXを導入するためには複雑な設計が必要だったりして、その開発に多くのエンジニアが関わるものだから多額の投資が必要となっていました。
+            </p>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed mb-4">
+              そんな時代ももう本格的に終わりです。クラウドを有効活用しながらAI開発を積極的に活用して、開発人件費を抑えながらDXを実現するためのシステム開発を行える時代になりました。
+            </p>
+            <p class="text-base text-[var(--color-text-secondary)] leading-relaxed">
+              私としては、このような時代にインフラから開発・実装・運用まで面倒を見ることができるエンジニアとして、多くの中小企業や個人事業の方と関わって付加価値を提供していきたいと考えています。
+            </p>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex items-center gap-6 flex-wrap">
+            <a href="https://github.com/kuma8088" aria-label="GitHub" target="_blank" rel="noopener noreferrer" class="text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="https://x.com/EdgeShift8088" aria-label="X" target="_blank" rel="noopener noreferrer" class="text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="https://zenn.dev/kuma8088" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:opacity-70 transition-opacity">
+              <img src="/images/zenn-logo.svg" alt="Zenn" class="h-6 w-auto" />
+              <span class="text-lg font-semibold text-[var(--color-text)]">Zenn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

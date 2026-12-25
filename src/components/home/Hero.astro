@@ -1,0 +1,52 @@
+---
+// Why EdgeShift exists, then the three things it makes for that.
+import Phrase from '../Phrase.astro';
+import { copy } from '../../data/copy';
+---
+
+<section class="phrase bg-[var(--color-ground)]">
+  <div class="mx-auto grid max-w-5xl items-start gap-12 px-6 py-14 md:grid-cols-[1.15fr_1fr] md:gap-10 lg:gap-12 md:py-20">
+    <div>
+      <h1 class="text-[1.75rem] leading-snug sm:text-4xl lg:text-[2.6rem]"><Phrase text={copy.hero_h1} mark={copy.hero_h1_mark} /></h1>
+      <p class="mt-6 text-lg leading-9 [word-break:auto-phrase] text-[var(--color-text)]">{copy.hero_lead}</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#youtube" class="w-full rounded border-2 text-center sm:w-auto border-[var(--color-accent)] bg-[var(--color-accent)] px-6 py-3.5 font-bold text-white hover:bg-[var(--color-accent-hover)]">YouTubeの動画を見る</a>
+        <a href="#plugins" class="w-full rounded border-2 text-center sm:w-auto border-[var(--color-accent)] bg-white px-6 py-3.5 font-bold text-[var(--color-accent)] hover:bg-[var(--color-accent-light)]">無料のプラグインを見る</a>
+      </div>
+    </div>
+    <figure>
+      <!-- One road through the three steps, as in the diagrams of the design rules. -->
+      <ol class="space-y-5">
+        {copy.hero_figure.map(([label, text, note], index) => (
+          <li class="relative grid grid-cols-[2.75rem_1fr] items-center gap-3">
+            <span aria-hidden="true" class:list={['absolute left-0 w-11 bg-[var(--color-accent)]', index === 0 ? 'top-1/2' : '-top-px', index === copy.hero_figure.length - 1 ? 'bottom-1/2' : '-bottom-[calc(1.25rem+1px)]']}></span>
+            <span aria-hidden="true" class="relative flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent)]">
+              <span class:list={['flex h-8 w-8 items-center justify-center rounded-full text-lg font-black text-[var(--color-accent)]', index === 0 ? 'bg-[var(--color-mark)]' : 'bg-white']}>{index + 1}</span>
+            </span>
+            <div class="rounded-xl bg-white px-6 py-5 lg:px-7">
+              <p class="font-bold text-[var(--color-accent)]">{label}</p>
+              <p class="mt-1.5 text-lg font-bold leading-8 text-[var(--color-text)] lg:text-[1.05rem]"><Phrase text={text} /></p>
+              <p class="mt-1.5 text-[var(--color-text)]">{note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <figcaption class="mt-5 pl-14 text-sm leading-6 text-[var(--color-text)]"><Phrase text={copy.hero_figure_note} /></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="phrase bg-white py-16 md:py-24">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-2xl md:text-[1.9rem]"><Phrase text={copy.how_h2} /></h2>
+    <ul class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+      {copy.how.map(([name, body, link, href]) => (
+        <li class="flex flex-col border-t-4 border-[var(--color-accent)] pt-5">
+          <h3 class="text-xl">{name}</h3>
+          <p class="mt-3 mb-5 leading-8 text-[var(--color-text)]">{body}</p>
+          <a href={href} class="mt-auto self-start font-bold text-[var(--color-accent)] underline underline-offset-4">{link}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
