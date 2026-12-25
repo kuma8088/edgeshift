@@ -3,6 +3,13 @@
   "slug": "ai-tool-security-checklist-mcp-obsidian-plugin",
   "date": "2026-05-18",
   "title": "MCP・Obsidianプラグインを入れる前のAIセキュリティ確認リスト",
+  "stops": [
+    { "heading": "入力情報: AI に何が見えるかを見る", "short": "入力情報: AI に何が見えるか" },
+    { "heading": "権限: 読む、作る、書き換える、消す、外へ送るを分ける", "short": "権限: 読む、作る、書き換える、消す、外へ送る" },
+    { "heading": "出力先: 結果がどこへ保存・送信されるかを見る", "short": "出力先: どこへ保存・送信されるか" },
+    { "heading": "作業環境: AI が活動できる範囲を先に決める", "short": "作業環境: AI が活動できる範囲" },
+    { "heading": "判断の出口は 4 つで足りる" }
+  ],
   "cover": "/images/blog/526.webp",
   "alt": "MCP・Obsidianプラグインを入れる前のAIセキュリティ確認リスト",
   "description": "MCP、Obsidian プラグイン、Claude Code / Codex、ブラウザ拡張、Google Drive や Notion 連携。新しい AI ツールは便利ですが、導入画面で「この権限を許可していいのか」と手が止まる場面が増えています。",

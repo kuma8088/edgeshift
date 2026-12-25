@@ -3,6 +3,13 @@
   "slug": "antigravity-codex-ai-file-organizer-non-engineer",
   "date": "2026-04-05",
   "title": "Antigravity × Codex で非エンジニアがAIにファイル整理を任せる方法【コード不要】",
+  "stops": [
+    { "heading": "Google Antigravity とは" },
+    { "heading": "Codex は「コーディングツール」ではない" },
+    { "heading": "セットアップ手順（5分）" },
+    { "heading": "ファイル整理の実際の手順" },
+    { "heading": "注意点" }
+  ],
   "cover": "/images/blog/470.webp",
   "alt": "Antigravity × Codex で非エンジニアがAIにファイル整理を任せる方法【コード不要】",
   "description": "「あのファイルどこに保存したっけ」と探し回った経験はありませんか。",

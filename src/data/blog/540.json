@@ -3,6 +3,14 @@
   "slug": "claude-code-notebooklm-token-comparison",
   "date": "2026-12-22",
   "title": "Claude CodeとNotebookLMの連携でトークンは減る？81問で比べたら、資料で結果が逆になった",
+  "mark": "結果が逆",
+  "stops": [
+    { "heading": "僕ならまずClaude Codeに直接頼みます", "answer": true },
+    { "heading": "使用量、待ち時間、料金、正解数" },
+    { "heading": "直接調べてもらうときに添える一文" },
+    { "heading": "自分の資料で試すなら" },
+    { "heading": "測った条件" }
+  ],
   "cover": "/images/blog/540-cover.webp",
   "alt": "トークン節約に、今も連携は必要？ Claude CodeとNotebookLMの比較",
   "description": "PDFを調べるなら、僕のおすすめはまずClaude Codeに直接調べてもらうことです。NotebookLMと連携すると、Claudeが新しく読む量は直接調べたときに比べて日本の30問で平均44％減り、米国の51問で逆に1.49倍になりました。",

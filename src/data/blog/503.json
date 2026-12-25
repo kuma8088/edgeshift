@@ -3,6 +3,13 @@
   "slug": "obsidian-claude-desktop-filesystem-minimal-setup",
   "date": "2026-04-27",
   "title": "ObsidianとClaude Desktopをつなぐ3ステップ。無料プランで試した設定",
+  "stops": [
+    { "heading": "今日触らないもの 4 つ" },
+    { "heading": "ChatGPT・Gemini との比較（2026 年 4 月時点）", "short": "ChatGPT・Gemini との比較" },
+    { "heading": "3 ステップの中身" },
+    { "heading": "ゴール: Vault に 2 ファイルが残る" },
+    { "heading": "有料に上げたあとの 2 ルート" }
+  ],
   "cover": "/images/blog/503.webp",
   "alt": "ObsidianとClaude Desktopをつなぐ3ステップ。無料プランで試した設定",
   "description": "「Obsidian に AI を繋ぎたいけど、月 20 ドル払わないと無理だと思って諦めていた」「MCP の設定ファイルで詰まった」「VS Code を入れろと言われて離脱した」――AI とノートを繋ぐ話で、こういう場所で止まっている方は多いです。",

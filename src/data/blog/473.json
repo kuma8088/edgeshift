@@ -3,6 +3,14 @@
   "slug": "cowork-projects-setup-guide-non-engineer",
   "date": "2026-04-09",
   "title": "Cowork Projects の設定方法 — 毎回の説明をゼロにして回答品質を上げる【非エンジニア向け】",
+  "mark": "説明をゼロ",
+  "stops": [
+    { "heading": "Cowork Projects とは — スタンドアロンとの違い", "short": "Cowork Projects とは" },
+    { "heading": "設定する4つの項目" },
+    { "heading": "タスク間の引き継ぎ — 3層構造", "short": "タスク間の引き継ぎ" },
+    { "heading": "1会話1タスクの運用ルール" },
+    { "heading": "Scheduled Tasks — 定期タスクの自動化", "short": "定期タスクの自動化" }
+  ],
   "cover": "/images/blog/473.webp",
   "alt": "Cowork Projects の設定方法 — 毎回の説明をゼロにして回答品質を上げる【非エンジニア向け】",
   "description": "Coworkを使っていて、毎回同じ説明をしていませんか？",

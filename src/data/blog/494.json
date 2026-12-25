@@ -3,6 +3,13 @@
   "slug": "claude-design-for-non-engineers",
   "date": "2026-04-21",
   "title": "Claude Design 非エンジニア向け実践ガイド ─ 15 分で自分専用のデザインシステムを作る全入力ポイント",
+  "stops": [
+    { "heading": "デザインシステムとは「自分のホームグラウンドの設計図」", "short": "デザインシステムとは" },
+    { "heading": "Claude Design と Canva Brand Kit の核対比" },
+    { "heading": "非エンジニアが触る入力ポイントは実質 4 つ", "short": "触る入力ポイントは実質 4 つ" },
+    { "heading": "AI 臭を消す Don't 5 行（最重要）", "short": "AI 臭を消す Don't 5 行", "answer": true },
+    { "heading": "Brand Ingestion ─ 既存素材から自動抽出できる", "short": "既存素材から自動抽出できる" }
+  ],
   "cover": "/images/blog/494.webp",
   "alt": "Claude Design 非エンジニア向け実践ガイド ─ 15 分で自分専用のデザインシステムを作る全入力ポイント",
   "description": "発信物を作るたびに、色もフォントもトーンもバラバラになる。ブログ、スライド、メルマガ、サムネ、バナー ── それぞれ別の判断基準で作っていて、並べると「同じ人の発信物に見えない」。",

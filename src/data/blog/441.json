@@ -3,6 +3,13 @@
   "slug": "how-to-run-a-business-analysis-cycle-from-pl-using-skills-from-claude-desktop-cowork",
   "date": "2026-03-18",
   "title": "Claude Desktop CoworkのスキルでP&Lから経営分析サイクルを回す方法",
+  "stops": [
+    { "heading": "Step 1: metrics-review — 現状の健康診断", "short": "現状の健康診断" },
+    { "heading": "Step 2: variance-analysis — 異常値の原因特定", "short": "異常値の原因特定" },
+    { "heading": "Step 3: forecast — シナリオ予測", "short": "シナリオ予測" },
+    { "heading": "Step 4: performance-analytics — 広告の最適化", "short": "広告の最適化" },
+    { "heading": "月次ルーティンとしての運用" }
+  ],
   "cover": "/images/blog/441.webp",
   "alt": "Claude Desktop CoworkのスキルでP&Lから経営分析サイクルを回す方法",
   "description": "P&L（損益計算書）を作ったあと、その数字をどう使っていますか？この記事では、Claude Desktop の Cowork に搭載された4つのスキルを順番に使い、P&Lから経営判断に必要なアクションリストまでを一気通貫で導出する方法を紹介します。",

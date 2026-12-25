@@ -3,6 +3,13 @@
   "slug": "claude-notedock-edit-notes",
   "date": "2026-12-14",
   "title": "Claudeが書いたメモを、Claudeアプリの中で直接編集する方法【NoteDock】",
+  "mark": "直接編集",
+  "stops": [
+    { "heading": "先に結論：読むだけなら、今のClaudeアプリで十分です", "short": "読むだけなら、今のClaudeアプリで十分です", "answer": true },
+    { "heading": "NoteDockでできること" },
+    { "heading": "入れる前に知っておいてほしいこと" },
+    { "heading": "NoteDockの入れ方" }
+  ],
   "cover": "/images/blog/539-notedock.webp",
   "alt": "Claudeのメモをその場で直す。参加者を8人から12人に変更する例",
   "description": "Claudeのサイドバーで会議メモの人数を直し、続きの準備リストをClaudeに頼む手順を紹介します。標準の編集画面との違い、NoteDockの導入方法、送信される情報とパソコンに残る記録も説明します。",

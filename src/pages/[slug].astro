@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/blog/PostCard.astro';
-import { posts, relatedTo, type Post } from '../data/posts';
+import { headingsOf, posts, relatedTo, stopsFor, type Post } from '../data/posts';
 
 export const prerender = true;
 export function getStaticPaths() {
@@ -10,46 +10,75 @@ export function getStaticPaths() {
 interface Props { post: Post }
 const { post } = Astro.props;
 const related = relatedTo(post);
-const headings: string[] = [];
+const headings = headingsOf(post);
+const stops = stopsFor(post);
+const markAt = post.mark ? post.title.indexOf(post.mark) : post.title.length;
+const before = post.title.slice(0, markAt);
+const after = post.title.slice(markAt + (post.mark?.length ?? 0));
+let section = 0;
+// The numbers are drawn by CSS from data-stop, so the heading text stays as written.
 const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
-  headings.push(title);
-  return '<h2 id="section-' + headings.length + '">' + title + '</h2>';
+  section++;
+  const stop = stops.findIndex(item => item.place + 1 === section);
+  const attributes = (stop < 0 ? '' : ' data-stop="' + (stop + 1) + '"') + (stops[stop]?.answer ? ' data-answer' : '');
+  return '<h2 id="section-' + section + '"' + attributes + '>' + title + '</h2>';
 });
 ---
 <BaseLayout title={post.title} description={post.description} image={post.cover} ogType="article">
-  <article class="mx-auto max-w-3xl px-5 pt-10 pb-16 md:pt-14">
-    <a class="text-sm font-medium text-[var(--color-accent)] hover:underline" href="/blog/">← ブログ一覧</a>
-    <div class="mt-8 flex gap-4 text-sm">
-      <span class="font-semibold text-[var(--color-accent)]">{post.topic}</span>
-      <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+  <article>
+    <header class="head">
+      <div class="lane pt-10 pb-9 md:pt-14">
+        <a class="text-sm font-medium text-[var(--color-accent)] hover:underline" href="/blog/">← ブログ一覧</a>
+        <div class="mt-8 flex gap-4 text-sm">
+          <span class="font-semibold text-[var(--color-accent)]">{post.topic}</span>
+          <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+        </div>
+        <h1 class="mt-3 text-2xl leading-normal md:text-4xl md:leading-normal">{before}{post.mark && <mark>{post.mark}</mark>}{after}</h1>
+        {stops.length > 0 ? (
+          <nav class="turn stops" aria-label="この記事の主な見出し">
+            <ol>
+              {stops.map((stop, index) => (
+                <li class="font-bold">
+                  <a href={'#section-' + (stop.place + 1)} data-stop={index + 1} data-answer={stop.answer}>
+                    {stop.short ?? <Fragment set:html={stop.heading.replace(/<[^>]+>/g, '')} />}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : <div class="turn"></div>}
+      </div>
+    </header>
+    <div class="lane pt-8 pb-6 md:pt-11">
+      <img class="w-full rounded-xl" src={post.cover} alt={post.alt} width="1280" height="720" />
+      {post.revision && (
+        <aside class="mt-7 rounded-lg border-l-4 border-[var(--color-accent)] bg-[var(--color-accent-light)] px-5 py-4 text-neutral-800" aria-label="記事の更新情報">
+          <p class="text-sm font-semibold text-[var(--color-accent)]">
+            <time datetime={post.revision.date}>{post.revision.date.replaceAll('-', '.')}</time> 更新
+          </p>
+          <p class="mt-2 leading-7">{post.revision.text}</p>
+          <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {post.revision.sources.map(source => (
+              <li><a class="text-[var(--color-accent)] underline underline-offset-4" href={source.url}>{source.label}</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
+      {headings.length > 1 && (
+        <details class="my-8 rounded-xl bg-[var(--color-accent-light)] px-5 py-4 ring-1 ring-[var(--color-panel)]">
+          <summary class="cursor-pointer font-semibold text-neutral-900">この記事の目次</summary>
+          <ol class="mt-3 list-decimal space-y-2 pl-6 text-sm leading-6 marker:text-[var(--color-accent)]">
+            {headings.map((title, index) => (
+              <li><a class="hover:text-[var(--color-accent)] hover:underline" href={'#section-' + (index+1)} set:html={title} /></li>
+            ))}
+          </ol>
+        </details>
+      )}
+      <div class="entry prose prose-neutral max-w-none leading-8" set:html={body} />
     </div>
-    <h1 class="mt-3 mb-7 text-2xl leading-normal font-bold text-neutral-900 md:text-4xl">{post.title}</h1>
-    <img class="w-full rounded-xl" src={post.cover} alt={post.alt} width="1280" height="720" />
-    {post.revision && (
-      <aside class="mt-7 rounded-lg border-l-4 border-[var(--color-accent)] bg-[var(--color-accent-light)] px-5 py-4 text-neutral-800" aria-label="記事の更新情報">
-        <p class="text-sm font-semibold text-[var(--color-accent)]">
-          <time datetime={post.revision.date}>{post.revision.date.replaceAll('-', '.')}</time> 更新
-        </p>
-        <p class="mt-2 leading-7">{post.revision.text}</p>
-        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {post.revision.sources.map(source => (
-            <li><a class="text-[var(--color-accent)] underline underline-offset-4" href={source.url}>{source.label}</a></li>
-          ))}
-        </ul>
-      </aside>
-    )}
-    {headings.length > 1 && (
-      <details class="my-8 rounded-xl bg-neutral-50 px-5 py-4 ring-1 ring-neutral-200">
-        <summary class="cursor-pointer font-semibold text-neutral-900">この記事の目次</summary>
-        <ol class="mt-3 list-decimal space-y-2 pl-6 text-sm leading-6 marker:text-[var(--color-accent)]">
-          {headings.map((title, index) => (
-            <li><a class="hover:text-[var(--color-accent)] hover:underline" href={'#section-' + (index+1)} set:html={title} /></li>
-          ))}
-        </ol>
-      </details>
-    )}
-    <div class="entry prose prose-neutral max-w-none leading-8" set:html={body} />
-    <a href="/blog/" class="mt-12 inline-block font-semibold text-[var(--color-accent)] hover:underline">← ブログ一覧に戻る</a>
+    <div class="lane pb-16">
+      <a href="/blog/" class="mt-10 inline-block font-semibold text-[var(--color-accent)] hover:underline">← ブログ一覧に戻る</a>
+    </div>
   </article>
   {related.length > 0 && (
     <section class="mx-auto max-w-5xl border-t border-neutral-200 px-6 py-14">
@@ -61,14 +90,112 @@ const body = post.html.replace(/<h2>(.*?)<\/h2>/gs, (_, title: string) => {
   )}
 </BaseLayout>
 <style>
+  /* One road in the head: in from the right under the title, down past the numbers, round at the last one.
+     Its left edge is the left edge of the text, and the article below has the same margin on both sides. */
+  article {
+    --road-w: 26px;
+    --road-gap: 18px;
+    --dot: 22px;
+    overflow-x: clip;
+  }
+  .lane {
+    position: relative;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .head { background: var(--color-ground); }
+  .head time { color: var(--color-text); }
+  .head h1 { word-break: auto-phrase; }
+  .head mark { white-space: nowrap; }
+  .turn {
+    position: relative;
+    margin-top: 1.5rem;
+    min-height: var(--road-w);
+  }
+  /* The turn itself. Each item below draws its own piece, and the last piece stops at its number. */
+  .turn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: -100vw;
+    height: calc(var(--road-w) + 24px);
+    border: solid var(--color-accent);
+    border-width: var(--road-w) 0 0 var(--road-w);
+    border-top-left-radius: calc(var(--road-w) * 1.8);
+    pointer-events: none;
+  }
+  .stops li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: calc(0px - var(--road-w) - var(--road-gap));
+    width: var(--road-w);
+    background: var(--color-accent);
+  }
+  .stops li:last-child::before {
+    bottom: auto;
+    height: calc(1.35rem + var(--road-w) / 2);
+    border-radius: 0 0 99px 99px;
+  }
+  /* An article with no headings to show: a straight road that ends round. */
+  .turn:empty::before { height: var(--road-w); border-left-width: 0; border-radius: 99px 0 0 99px; }
+  .stops { padding: calc(var(--road-w) + 20px) 0 0 calc(var(--road-w) + var(--road-gap)); }
+  .stops li { position: relative; line-height: 1.5; }
+  .stops a { position: relative; display: block; padding-block: .6rem; color: var(--color-accent); word-break: auto-phrase; }
+  .stops a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+  /* The same numbers on the road and in the headings. The empty text after the slash keeps them from being read aloud. */
+  .stops a::before, .entry :global(h2[data-stop])::before {
+    content: attr(data-stop);
+    content: attr(data-stop) / '';
+    display: inline-grid;
+    place-items: center;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .stops a::before {
+    position: absolute;
+    top: calc(1.35rem - var(--dot) / 2); /* the middle of the first line */
+    left: calc((var(--road-w) - var(--dot)) / 2 - var(--road-w) - var(--road-gap));
+    background: var(--color-white);
+    color: var(--color-accent);
+    font-size: calc(var(--dot) * .6);
+  }
+  /* In the text the number sits at the start of the line, so the second line returns to the margin. */
+  .entry :global(h2[data-stop])::before {
+    --dot: 1.35em;
+    margin-right: .4em;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: .82em;
+    vertical-align: .02em;
+  }
   .entry { overflow-wrap: anywhere; --tw-prose-body: var(--color-text); --tw-prose-bold: var(--color-text); --tw-prose-headings: var(--color-accent); --tw-prose-links: var(--color-accent); --tw-prose-pre-bg: var(--color-accent); }
-  .entry :global(h2) { scroll-margin-top: 6rem; line-height: 1.55; border-bottom: 1px solid var(--color-border); padding-bottom: .5em; }
+  .entry :global(h2) { scroll-margin-top: 6rem; font-size: 1.4rem; line-height: 1.5; word-break: auto-phrase; }
+  .stops a[data-answer]::before, .entry :global(h2[data-answer])::before { background: var(--color-mark); color: var(--color-accent); }
   .entry :global(h3) { line-height: 1.6; }
   .entry :global(iframe) { width: 100%; aspect-ratio: 16/9; border-radius: .75rem; }
   .entry :global(figure) { overflow-x: auto; }
   .entry :global(table) { width: 100%; }
-  .entry :global(th), .entry :global(td) { padding: .65rem; border: 1px solid var(--color-border); }
+  /* Keep words and short labels whole on a phone; the figure around the table scrolls sideways. */
+  .entry :global(th), .entry :global(td) { min-width: 4.5em; padding: .65rem; border: 1px solid var(--color-border); overflow-wrap: normal; }
   .entry :global(th) { background: var(--color-panel); color: var(--color-accent); }
   .entry :global(code)::before, .entry :global(code)::after { content: none; }
   .entry :global(a) { text-underline-offset: .2em; }
+  @media print {
+    .turn { break-inside: avoid; }
+    .stops li::before, .stops a::before, .entry :global(h2[data-stop])::before { print-color-adjust: exact; }
+  }
+  @media (min-width: 768px) {
+    .entry :global(h2) { font-size: 1.75rem; }
+  }
+  @media (min-width: 1024px) {
+    article { --road-w: 44px; --road-gap: 28px; --dot: 34px; }
+  }
 </style>

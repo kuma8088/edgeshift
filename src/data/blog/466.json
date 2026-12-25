@@ -3,6 +3,13 @@
   "slug": "claude-outage-claudian-cowork-skills-backup",
   "date": "2026-04-04",
   "title": "claude.ai障害でもCoworkのスキルで作業を続ける方法 — Claudianバックアップ環境の作り方",
+  "stops": [
+    { "heading": "障害が起きたときに確認すること" },
+    { "heading": "動画で使ったスキルを手元で試す" },
+    { "heading": "インストール手順" },
+    { "heading": "Cowork固有機能の代替状況" },
+    { "heading": "注意点 — APIそのものが落ちた場合", "short": "APIそのものが落ちた場合" }
+  ],
   "cover": "/images/blog/466.webp",
   "alt": "claude.ai障害でもCoworkのスキルで作業を続ける方法 — Claudianバックアップ環境の作り方",
   "description": "先月、Coworkでスライドを作っていたら突然止まりました。ステータスページを確認すると障害中。復旧まで1時間半、作業が完全に中断しました。",

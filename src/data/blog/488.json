@@ -3,6 +3,14 @@
   "slug": "claude-opus-4-7-for-non-engineers",
   "date": "2026-04-18",
   "title": "Claude Opus 4.7 で非エンジニアの仕事環境はどう変わるか ─ Skills と Obsidian が書き換えゼロで賢くなる理由",
+  "mark": "書き換えゼロ",
+  "stops": [
+    { "heading": "Opus 4.7 の 4 つの変化（非エンジニア翻訳）", "short": "Opus 4.7 の 4 つの変化" },
+    { "heading": "Skills が Opus 4.7 でより忠実に働く理由" },
+    { "heading": "arscontexta と file system memory 改善の相乗効果", "short": "arscontexta との相乗効果" },
+    { "heading": "Opus 4.7 の新要素 8 項目" },
+    { "heading": "古い設定ファイルを点検する 6 パターン" }
+  ],
   "cover": "/images/blog/488.webp",
   "alt": "Claude Opus 4.7 で非エンジニアの仕事環境はどう変わるか ─ Skills と Obsidian が書き換えゼロで賢くなる理由",
   "description": "Claude Opus 4.7 がリリースされました。新モデルのたびに「Skills や Obsidian ノートを書き直さないといけないのか」と身構える方もいると思います。結論から言うと、今回は書き換える必要はありません。",

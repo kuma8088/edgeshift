@@ -3,6 +3,11 @@
   "slug": "a-4-step-guide-to-creating-professional-quality-slides-with-claude-desktop-cowork",
   "date": "2026-03-03",
   "title": "Claude Desktop Coworkでプロ品質のスライドを作る4ステップ完全ガイド",
+  "stops": [
+    { "heading": "なぜClaude Desktopなのか" },
+    { "heading": "4ステップ・ワークフロー" },
+    { "heading": "ワークフローのポイントまとめ", "short": "ワークフローのポイント" }
+  ],
   "cover": "/images/blog/413.webp",
   "alt": "A 4-step guide to creating professional-quality slides with Claude Desktop Cowork",
   "description": "スライド作成に何時間もかけたのに、出来上がりは文字だらけでデザインもバラバラ。Canvaのテンプレートを使ってみても、どこか借り物感があって自分のブランドに合わない。こんな経験はないでしょうか。",

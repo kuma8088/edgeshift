@@ -3,6 +3,13 @@
   "slug": "automatically-generate-monthly-p-l-from-multiple-csvs-using-claude-desktop-coworks-data-plugin",
   "date": "2026-03-09",
   "title": "Claude Desktop Coworkで複数CSVから月次P/Lを生成＆分析フローを回す",
+  "stops": [
+    { "heading": "Step 1: data プラグインのインストール", "short": "data プラグインのインストール" },
+    { "heading": "Step 2: CSV データの準備", "short": "CSV データの準備" },
+    { "heading": "Step 3: P/L 生成", "short": "P/L 生成" },
+    { "heading": "Step 4: /analyze でビジネス分析", "short": "/analyze でビジネス分析" },
+    { "heading": "注意点" }
+  ],
   "cover": "/images/blog/433.webp",
   "alt": "Claude Coworkで売上と経費のCSVをまとめ、Excelで月次損益表を作る流れ",
   "description": "Excel 関数の知識は不要。散らばった収支データを、短文プロンプト 1 回で月次損益計算書に変換する方法を紹介します。",
