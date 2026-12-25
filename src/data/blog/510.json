@@ -3,6 +3,14 @@
   "slug": "claudian-opencode-cost-saving-with-deepseek",
   "date": "2026-05-14",
   "title": "ObsidianのClaudianでOpenCodeを使う方法。DeepSeekを14円で試した例",
+  "mark": "14円",
+  "stops": [
+    { "heading": "Claudian 2.0.8 で何が変わったか" },
+    { "heading": "必要な人と不要な人" },
+    { "heading": "スキルとサブエージェントは Agent Skills 仕様で資産になる", "short": "スキルとサブエージェントは資産になる" },
+    { "heading": "4 ステップのセットアップ" },
+    { "heading": "まとめ　必要なときだけ従量課金を使う", "short": "必要なときだけ従量課金を使う", "answer": true }
+  ],
   "cover": "/images/blog/510.webp",
   "alt": "ObsidianのClaudianでOpenCodeを使う方法。DeepSeekを14円で試した例",
   "description": "Claude Pro で集中して書いていて、5 時間リミットに引っかかったことはありませんか。このタイミングで毎月のように「もう 1 つ月 3,000 円のサブスクを足すか」と迷っていました。",

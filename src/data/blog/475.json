@@ -3,6 +3,13 @@
   "slug": "claudian-2-multi-provider-setup-guide",
   "date": "2026-04-09",
   "title": "Claudian 2.0 マルチプロバイダー設定ガイド — Claude と ChatGPT を Obsidian で切り替える方法【非エンジニア向け】",
+  "stops": [
+    { "heading": "Claudian 2.0 のマルチプロバイダーとは" },
+    { "heading": "セットアップ5分 — 3ステップで完了", "short": "セットアップ5分" },
+    { "heading": "2つのAIを使う場合の費用" },
+    { "heading": "スキル共有 — Claude 用スキルを ChatGPT でも使う", "short": "Claude 用スキルを ChatGPT でも使う" },
+    { "heading": "注意点4つ" }
+  ],
   "cover": "/images/blog/475.webp",
   "alt": "Claudian 2.0 マルチプロバイダー設定ガイド — Claude と ChatGPT を Obsidian で切り替える方法【非エンジニア向け】",
   "description": "Claude Code で作業していて、急に上限が来て止まった経験はありませんか？",

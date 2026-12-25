@@ -3,6 +3,13 @@
   "slug": "mobile-arscontexta-second-brain-pipeline",
   "date": "2026-05-14",
   "title": "スマホで喋るだけで Obsidian のセカンドブレインが育つ — Claude × arscontexta パイプラインの非エンジニア向け運用",
+  "mark": "喋るだけ",
+  "stops": [
+    { "heading": "Claude は「入口役」、育てるのは arscontexta" },
+    { "heading": "全体の流れ — スマホ → 自宅 PC → arscontexta", "short": "全体の流れ" },
+    { "heading": "覚えるのは「決まった言い方」1 つだけ" },
+    { "heading": "1 日 1 会話、机に向かわない時間が入口に変わる", "short": "机に向かわない時間が入口に変わる" }
+  ],
   "cover": "/images/blog/512.webp",
   "alt": "スマホで喋るだけで Obsidian のセカンドブレインが育つ — Claude × arscontexta パイプラインの非エンジニア向け運用",
   "description": "PC に向かっていない時間に限って、いいアイデアが浮かんでくること、ありませんか。ベッドで寝る前のひらめきは朝には消えていて、ソファでテレビを見ている時の発想は PC まで行く間に忘れます。私自身、長らくこれに悩まされてきました。",

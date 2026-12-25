@@ -3,6 +3,13 @@
   "slug": "claudian-codex-app-image-generation-obsidian",
   "date": "2026-05-14",
   "title": "Obsidian の Claudian + Codexアプリ で ChatGPT Plus の画像生成を取り込む方法",
+  "stops": [
+    { "heading": "Codexアプリ を入れると何が変わるか" },
+    { "heading": "ChatGPT アプリ・Codex プラグイン・Claudian の 3 層を整理する", "short": "ChatGPT アプリ・Codex プラグイン・Claudian の 3 層" },
+    { "heading": "スキル作成から Claudian での利用まで（実機デモ）", "short": "スキル作成から利用まで（実機デモ）" },
+    { "heading": "Claude 主軸ユーザーへの整理" },
+    { "heading": "ChatGPT 主軸ユーザーへの整理" }
+  ],
   "cover": "/images/blog/511.webp",
   "alt": "Obsidian の Claudian + Codexアプリ で ChatGPT Plus の画像生成を取り込む方法",
   "description": "Obsidian の Claudian で GPT-5.5 を使っていて、画像生成が必要になると GPTアプリやブラウザへ移動していませんか。ChatGPT Plus を契約しているのに、使うたびに Obsidian を離れる分断感。",

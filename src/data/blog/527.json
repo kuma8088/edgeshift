@@ -3,6 +3,13 @@
   "slug": "claude-pro-limit-codex-migration-10min",
   "date": "2026-05-18",
   "title": "Claude Proの上限に届いたら。Codexに設定を取り込んでVaultとスキルを試す方法",
+  "stops": [
+    { "heading": "なぜ今、Claude Pro リミット Codex 乗り換えが現実解になったのか", "short": "乗り換えが現実解になった理由" },
+    { "heading": "完全移行ルートと並列ルート、どちらを選ぶか" },
+    { "heading": "動画で取り込めた設定と、移行後に確認すること" },
+    { "heading": "プラグイン経由スキルが動かないときの復旧手順" },
+    { "heading": "Cowork など Anthropic オンリー機能の扱い" }
+  ],
   "cover": "/images/blog/527.webp",
   "alt": "Claude Proの上限に届いたら。Codexに設定を取り込んでVaultとスキルを試す方法",
   "description": "Claude Codeで使っていたノートやスキルを、Codexでも使えるか確認する手順です。移行後にプラグインが動かないときの確認点も紹介します。",

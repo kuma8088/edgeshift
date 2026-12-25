@@ -3,6 +3,12 @@
   "slug": "arscontexta-cowork-scheduled-task-guide",
   "date": "2026-04-18",
   "title": "Cowork の scheduled task に 1 つ貼るだけで毎朝 Obsidian が勝手に整理される方法 — arscontexta 運用編【非エンジニア向け 4 STEP】",
+  "mark": "1 つ貼るだけ",
+  "stops": [
+    { "heading": "結論: scheduled task に 1 つ貼るだけで終わりです", "short": "scheduled task に 1 つ貼るだけで終わりです", "answer": true },
+    { "heading": "4 STEP の全景" },
+    { "heading": "なぜこのやり方で成立するのか（3 点）", "short": "なぜこのやり方で成立するのか" }
+  ],
   "cover": "/images/blog/486.webp",
   "alt": "Cowork の scheduled task に 1 つ貼るだけで毎朝 Obsidian が勝手に整理される方法 — arscontexta 運用編【非エンジニア向け 4 STEP】",
   "description": "Obsidian に書いたノート、毎回コマンドを叩いてグラフに乗せていませんか？",

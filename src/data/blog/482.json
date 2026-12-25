@@ -3,6 +3,12 @@
   "slug": "arscontexta-obsidian-batch-migration-guide",
   "date": "2026-04-13",
   "title": "1,064ノートのObsidianを5時間でセカンドブレイン化した方法 — arscontexta マイグレーション実録【非エンジニア向け6 STEP】",
+  "mark": "5時間",
+  "stops": [
+    { "heading": "実績データ" },
+    { "heading": "6 STEP の全景" },
+    { "heading": "もう一度実行する前に確認すること" }
+  ],
   "cover": "/images/blog/482.webp",
   "alt": "1,064ノートのObsidianを5時間でセカンドブレイン化した方法 — arscontexta マイグレーション実録【非エンジニア向け6 STEP】",
   "description": "Obsidian に溜まった過去のノート、どうしていますか？",

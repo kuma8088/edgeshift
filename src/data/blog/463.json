@@ -3,6 +3,14 @@
   "slug": "obsidian-ai-plugin-claudian-full-agent-subscription",
   "date": "2026-04-02",
   "title": "ObsidianのAIプラグイン5つを比較。Claudianを選んだ理由",
+  "mark": "Claudian",
+  "stops": [
+    { "heading": "ObsidianのAIプラグイン事情 — 2つの課題", "short": "AIプラグインの2つの課題" },
+    { "heading": "5つのプラグイン比較" },
+    { "heading": "Claudianで使うアカウントと料金の関係", "short": "アカウントと料金の関係" },
+    { "heading": "セットアップ手順 — 5分で完了", "short": "セットアップ手順" },
+    { "heading": "できること — /digestデモの概要", "short": "Claudian でできること" }
+  ],
   "cover": "/images/blog/463.webp",
   "alt": "ObsidianのAIプラグイン5つを比較した動画のサムネイル",
   "description": "ObsidianでAIを使いたくて、プラグインをいくつか試しました。Copilot、Smart Composer、Infio Copilot。名前はたくさん出てきますが、どれも「チャット機能が付いただけ」という印象で、結局使わなくなりました。",

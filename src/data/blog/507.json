@@ -3,6 +3,14 @@
   "slug": "obsidian-para-folder-design-for-human-and-ai",
   "date": "2026-04-29",
   "title": "Obsidian のフォルダを 4 つに絞る ── 人間にも AI にも優しい PARA 構造の作り方",
+  "mark": "4 つに絞る",
+  "stops": [
+    { "heading": "Vault に必要なフォルダは 4 つだけ", "answer": true },
+    { "heading": "4 つの質問で迷いが消える" },
+    { "heading": "唯一の難所: Project と Area の境界", "short": "Project と Area の境界" },
+    { "heading": "終わった Project の 3 つの行き先" },
+    { "heading": "今日から動き出す 3 ステップ" }
+  ],
   "cover": "/images/blog/507.webp",
   "alt": "Obsidian のフォルダを 4 つに絞る ── 人間にも AI にも優しい PARA 構造の作り方",
   "description": "「Obsidian でフォルダをどう切ればいいか分からない」「長く使ううちにフォルダが散らかってきた」「AI に整理を頼んでも文脈が伝わらず的外れな提案が返ってくる」――Obsidian の公式フォーラムでも何度も立っているテーマで、悩んでいる方は世界中にいます。",

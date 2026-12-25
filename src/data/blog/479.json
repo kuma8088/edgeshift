@@ -3,6 +3,13 @@
   "slug": "arscontexta-obsidian-second-brain-intro",
   "date": "2026-04-13",
   "title": "arscontexta 入門 — Obsidian のノートが勝手に繋がる AI セカンドブレインの作り方【非エンジニア向け】",
+  "stops": [
+    { "heading": "arscontexta とは — 認知層の自動生成エンジン", "short": "arscontexta とは" },
+    { "heading": "セットアップ 3 ステップ" },
+    { "heading": "日常のアクションは実質 2 つだけ" },
+    { "heading": "書くほど賢くなるフィードバックループ" },
+    { "heading": "既存 Vault との共存 — 安全性", "short": "既存 Vault との共存" }
+  ],
   "cover": "/images/blog/479.webp",
   "alt": "arscontexta 入門 — Obsidian のノートが勝手に繋がる AI セカンドブレインの作り方【非エンジニア向け】",
   "description": "Obsidian を使っていて、「リンクが続かない」と感じたことはありませんか？",

@@ -33,6 +33,15 @@ for (const post of posts) {
   for (const [, id] of page.matchAll(/href="#(section-\d+)"/g)) {
     assert.ok(page.includes('id="' + id + '"'), post.slug);
   }
+  // The road: each number at the top leads to the heading with the same number.
+  const top = page.split('aria-label="この記事の主な見出し"')[1]?.split('</nav>')[0] ?? '';
+  const stops = [...top.matchAll(/href="#(section-\d+)" data-stop="(\d)"( data-answer)?/g)];
+  const count = stops.length; // 0 when an article has fewer than two headings to choose from
+  assert.ok(count === 0 || (count >= 2 && count <= 5), post.slug + ': ' + count + ' headings on the road');
+  stops.forEach(([, id, number, answer], index) => {
+    assert.equal(Number(number), index + 1);
+    assert.ok(page.includes('<h2 id="' + id + '" data-stop="' + number + '"' + (answer ?? '') + '>'), post.slug);
+  });
 }
 const byId = id => posts.find(post => post.id === id);
 assert.ok(byId(441).html.includes('href="/' + byId(433).slug + '/"'));

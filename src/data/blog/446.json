@@ -3,6 +3,13 @@
   "slug": "claude-cowork-plugins-install-and-create",
   "date": "2026-03-23",
   "title": "Claude Desktop Coworkのプラグインを30秒でインストールして、自分専用プラグインを会話で作る方法",
+  "stops": [
+    { "heading": "プラグインとは何か — 3つの要素", "short": "プラグインとは何か" },
+    { "heading": "インストール方法 — 30秒で終わる", "short": "インストール方法" },
+    { "heading": "公式プラグインの選び方 — 23個から6つに絞る", "short": "公式プラグインの選び方" },
+    { "heading": "自作プラグイン — Plugin Createで会話から作る", "short": "自作プラグイン" },
+    { "heading": "注意点" }
+  ],
   "cover": "/images/blog/446.webp",
   "alt": "Claude Desktop Coworkのプラグインを30秒でインストールして、自分専用プラグインを会話で作る方法",
   "description": "Coworkのプラグイン、入れ方がわからなくて放置していませんか？この記事では、Claude Desktop の Cowork のプラグインについて、インストール方法・公式プラグインの選び方・自分専用プラグインの作り方までを一気に解説します。",

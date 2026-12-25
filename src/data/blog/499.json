@@ -3,6 +3,13 @@
   "slug": "cowork-claude-design-slide-comparison",
   "date": "2026-04-25",
   "title": "Cowork と Claude Design でスライド生成 ─ 同じスクリプトを 4 パターンに同条件で投げた比較動画",
+  "stops": [
+    { "heading": "4 パターンの並走" },
+    { "heading": "条件は 3 つだけ" },
+    { "heading": "Cowork と Claude Design の構造の違い" },
+    { "heading": "比較してわかったこと（主観）" },
+    { "heading": "動画を撮ったときの使い分け（主観）" }
+  ],
   "cover": "/images/blog/499.webp",
   "alt": "Cowork と Claude Design でスライド生成 ─ 同じスクリプトを 4 パターンに同条件で投げた比較動画",
   "description": "「スライド生成、結局どのモデル・どのツールで作るのが正解か」── 以前スライド生成を紹介した動画のコメント欄で、ずっと答えきれていない質問が 2 つありました。",
