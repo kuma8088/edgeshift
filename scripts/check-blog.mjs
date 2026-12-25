@@ -89,4 +89,15 @@ if (server) {
     latest.map(post => '/' + post.slug + '/'));
   console.log('Verified the top page and ' + listed.size + ' sitemap pages on ' + server);
 }
+
+// Fonts: characters the articles use should be in the one file that every page already loads.
+const core = read('src/styles/fonts.css').split('400-core.woff2')[1].match(/unicode-range:([^}]+)/)[1]
+  .split(',').map(range => range.slice(2).split('-').map(code => parseInt(code, 16)));
+const text = posts.map(post => post.title + post.description + post.html.replace(/<[^>]+>/g, '')).join('');
+const extra = [...new Set(text)].filter(letter => {
+  const code = letter.codePointAt(0);
+  return code > 32 && !core.some(([from, to = from]) => code >= from && code <= to);
+});
+console.log(extra.length + ' characters outside the core font' +
+  (extra.length > 40 ? ': run scripts/build-fonts.py again to keep the articles light.' : '.'));
 console.log('Verified blog index and ' + posts.length + ' articles.');

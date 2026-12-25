@@ -15,7 +15,7 @@ const description = 'ClaudeやObsidianを仕事に取り入れる方法を、実
       <div class="mt-8 mb-6 flex flex-wrap gap-2" role="group" aria-label="記事をテーマで絞り込む">
         {['すべて', ...topics].map((topic, i) => (
           <button type="button" aria-pressed={i === 0} data-filter={i ? topic : ''}
-            class="cursor-pointer rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium hover:border-violet-600 aria-pressed:border-violet-700 aria-pressed:bg-violet-700 aria-pressed:text-white">
+            class="cursor-pointer rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium hover:border-[var(--color-accent)] aria-pressed:border-[var(--color-accent)] aria-pressed:bg-[var(--color-accent)] aria-pressed:text-white">
             {topic}
           </button>
         ))}

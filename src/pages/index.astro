@@ -134,18 +134,12 @@ const certifications = [
 ---
 
 <BaseLayout title="Home">
-  <!-- Hero Section (Light with video bg) -->
-  <section class="relative h-screen flex items-center justify-center overflow-hidden">
-    <!-- Video Background -->
-    <div class="absolute inset-0 z-0">
-      <div class="hero-bg absolute inset-0"></div>
-      <div class="absolute inset-0 bg-white/80"></div>
-    </div>
-
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden bg-[var(--color-ground)]">
     <!-- Hero Content -->
     <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
       <TypingHero />
-      <p class="text-xl md:text-2xl text-[var(--color-text-secondary)] mb-10 max-w-2xl mx-auto">
+      <p class="text-xl md:text-2xl text-[var(--color-text)] mb-10 max-w-2xl mx-auto">
         クラウドとデータで、ビジネスの境界を再定義する
       </p>
       <a
@@ -158,8 +152,8 @@ const certifications = [
 
     <!-- Scroll indicator -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-      <div class="w-6 h-10 border-2 border-[var(--color-text-muted)] rounded-full flex justify-center">
-        <div class="w-1 h-3 bg-[var(--color-text-muted)] rounded-full mt-2 animate-bounce"></div>
+      <div class="w-6 h-10 border-2 border-[var(--color-accent)] rounded-full flex justify-center">
+        <div class="w-1 h-3 bg-[var(--color-accent)] rounded-full mt-2 animate-bounce"></div>
       </div>
     </div>
   </section>
@@ -542,31 +536,3 @@ const certifications = [
     </div>
   </div>
 </BaseLayout>
-
-<style>
-  /* Animated gradient background as placeholder for video */
-  .hero-bg {
-    background: linear-gradient(
-      125deg,
-      var(--color-border) 0%,
-      #d4d4d8 25%,
-      #c4b5fd 50%,
-      #d4d4d8 75%,
-      var(--color-border) 100%
-    );
-    background-size: 400% 400%;
-    animation: gradient-shift 15s ease infinite;
-  }
-
-  @keyframes gradient-shift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-</style>

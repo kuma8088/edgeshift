@@ -23,7 +23,7 @@ const navItems = [
             <a
               href={item.href}
               aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
-              class="aria-[current=page]:text-violet-700 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
+              class="aria-[current=page]:text-[var(--color-accent)] text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
             >
               {item.label}
             </a>
