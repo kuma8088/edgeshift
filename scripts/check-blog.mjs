@@ -48,11 +48,19 @@ const pages = readdirSync('src/pages', { recursive: true })
 const hidden = pages.filter(name => noindex.some(layout => read('src/pages/' + name).includes(layout)))
   .map(name => '/' + name.replace(/(index)?\.astro$/, '/').replace(/\/+$/, '') + '/');
 assert.ok(hidden.includes('/admin/') && hidden.includes('/auth/login/'));
-for (const path of [...hidden, '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/']) {
+for (const path of [...hidden, '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/', '/courses/elementor-manual/']) {
   assert.ok(!listed.has(path), 'should not be in the sitemap: ' + path);
 }
-for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/shop/', '/newsletter/archive/', '/courses/elementor-manual/']) {
+for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/shop/', '/newsletter/archive/']) {
   assert.ok(listed.has(path), 'missing from the sitemap: ' + path);
+}
+// The old course takes no new registrations: no form on its page, and nothing on the site calls the register endpoint.
+const closed = read('dist/courses/elementor-manual/index.html');
+assert.ok(!/<(form|input|astro-island)/.test(closed) && closed.includes('content="noindex"'));
+for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile() || !/\.(js|mjs|html)$/.test(entry.name)) continue;
+  const path = entry.parentPath + '/' + entry.name;
+  assert.ok(!read(path).includes('/auth/register'), path);
 }
 const dates = new Map(posts.map(post => ['/' + post.slug + '/', post.revision?.date ?? post.date]));
 for (const [path, lastmod] of listed) {

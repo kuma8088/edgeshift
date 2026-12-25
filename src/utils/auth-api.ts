@@ -84,19 +84,6 @@ async function authRequest<T>(
 }
 
 /**
- * Register for a free course (creates subscriber + learner user + sends magic link)
- */
-export async function registerForCourse(
-  email: string,
-  signupPageSlug?: string
-): Promise<AuthResponse<{ message: string }>> {
-  return authRequest('/auth/register', {
-    method: 'POST',
-    body: signupPageSlug ? { email, signupPageSlug } : { email },
-  });
-}
-
-/**
  * Request Magic Link to be sent to email
  */
 export async function requestMagicLink(email: string): Promise<AuthResponse<{ message: string }>> {
