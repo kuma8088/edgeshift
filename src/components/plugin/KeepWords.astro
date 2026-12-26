@@ -1,0 +1,18 @@
+---
+// Marks where the Japanese text inside may break, so that no browser splits a word at the end of a line
+// (Safari and Firefox have no word-break: auto-phrase). Needs word-break: keep-all on the text.
+// A line may break after 、 。 and ｜, where a run of hiragana ends, after を, and before an opening bracket,
+// except inside the words below. Two English words in 「」 (a button name) stay on one line.
+const inWord = /(?:書き|入れ|使い)(?=方)|行き(?=来)|立ち(?=上)|書き(?=直)|読み(?=返)|置き(?=場)|[そこ]の/;
+const mark = (text: string) =>
+  text
+    .replace(/([ぁ-ん])(?=[^ぁ-んー\s、。，．｜」』）\]？！&<])|を(?=[ぁ-ん])/g, (match, _kana, at: number) =>
+      inWord.test(text.slice(Math.max(0, at - 1), at + 2)) ? match : `${match}<wbr>`)
+    .replace(/[、。｜](?![」』）\s]|$)/g, '$&<wbr>')
+    .replace(/([^\s<>「（])(?=[「（])/g, '$1<wbr>')
+    .replace(/「[A-Za-z]+ [A-Za-z]+」/g, '<span style="white-space:nowrap">$&</span>');
+const html = await Astro.slots.render('default');
+// Tags, comments, scripts and styles pass through as they are.
+const out = html.split(/(<!--[\s\S]*?-->|<(?:script|style)\b[\s\S]*?<\/(?:script|style)>|<[^>]*>)/).map(part => (part.startsWith('<') ? part : mark(part))).join('');
+---
+<Fragment set:html={out} />

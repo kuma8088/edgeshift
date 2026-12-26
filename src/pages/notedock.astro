@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PluginHead from '../components/plugin/PluginHead.astro';
 import PluginPoints from '../components/plugin/PluginPoints.astro';
 import PluginBefore from '../components/plugin/PluginBefore.astro';
+import KeepWords from '../components/plugin/KeepWords.astro';
 import VideoCard from '../components/home/VideoCard.astro';
 import { copy } from '../data/copy';
 import { plugins } from '../data/plugins';
@@ -15,34 +16,117 @@ const link = 'font-bold text-[var(--color-accent)] underline underline-offset-4'
 ---
 
 <BaseLayout title={copy.nd_title} description={copy.nd_desc}>
-  <PluginHead name={plugin.name} kind={plugin.kind} tagline={copy.nd_catch} lead={copy.nd_page_lead}
-    image={{ ...plugin.image, note: 'サンプルのノートを開いた画面です。Claudeのデスクトップアプリでは、この画面がチャットの右側に出ます' }}>
-    <a href="#install" class={button}>入れ方を見る</a>
-    <a href={plugin.repo} target="_blank" rel="noopener noreferrer" class={link}>GitHubで見る</a>
-  </PluginHead>
-  <PluginPoints points={copy.nd_points} images={[
-    { src: '/images/plugins/notedock-calendar.webp', width: 388, height: 364, ground: '#faf9f5', alt: 'カレンダーの日付を選ぶと、その日のノートが開く' },
-    { src: '/images/plugins/notedock-tasks.webp', width: 383, height: 305, ground: '#faf9f5', alt: 'タスクは、期日の近い順にまとめて見られる' },
-  ]} />
-  <PluginBefore items={copy.nd_before} />
-  <section id="install" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
-    <div class="mx-auto grid max-w-5xl gap-12 px-6 md:grid-cols-[1.2fr_1fr]">
-      <div>
+  <div class="notedock-page"><KeepWords>
+    <PluginHead name={plugin.name} kind={plugin.kind} tagline={copy.nd_catch} lead={copy.nd_page_lead}
+      image={{
+        // Wide windows keep the whole screen. Below 900px its text gets too small to read, so closer crops take over.
+        ...plugin.image,
+        alt: 'NoteDockで「月曜日の予定」というノートを開いた画面。今日の予定4つとメモが並び、上に太字やリストのボタンがある。広い画面では、右にカレンダー、時間割、タスクも写っている',
+        note: 'サンプルのノートを開いたところです。Claudeのデスクトップアプリでは、NoteDockの画面がチャットの右側に出ます',
+        crops: [
+          { src: '/images/plugins/notedock-editor-narrow-2x.webp', width: 430, height: 528, maxWidth: 559 },
+          { src: '/images/plugins/notedock-editor-medium-2x.webp', width: 744, height: 616, maxWidth: 899 },
+        ],
+        class: 'max-[560px]:bg-[#fbf9f5] max-[560px]:p-5 max-[360px]:p-4',
+      }}>
+      <a href="#install" class={button}>入れ方を見る</a>
+      <a href={plugin.repo} target="_blank" rel="noopener noreferrer" class={link}>GitHubで見る</a>
+    </PluginHead>
+    <PluginPoints points={copy.nd_points} images={[
+      { src: '/images/plugins/notedock-calendar-weeks-2x.webp', width: 383, height: 305, ground: '#faf9f5', alt: 'カレンダーの日付を選ぶと、その日のノートが開く' },
+      { src: '/images/plugins/notedock-tasks-2x.webp', width: 383, height: 305, ground: '#faf9f5', alt: 'タスクは、期日の近い順にまとめて見られる' },
+    ]} />
+    <PluginBefore items={copy.nd_before} />
+    <section id="install" class="phrase scroll-mt-16 bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-5xl px-6">
         <h2 class="text-2xl md:text-[1.9rem]">入れ方（インストール）</h2>
-        <ol class="mt-6 list-decimal space-y-3 pl-6 leading-8 text-[var(--color-text)] marker:font-bold marker:text-[var(--color-accent)]">
-          {copy.nd_steps.map(step => <li>{step}</li>)}
-        </ol>
-        <p class="mt-6 leading-8 text-[var(--color-text)]">{copy.nd_steps_note}</p>
-        <div class="mt-6"><a href={`${plugin.repo}#日本語`} target="_blank" rel="noopener noreferrer" class={`inline-block ${button}`}>GitHubで手順を見る</a></div>
-        <h2 class="mt-12 text-xl">Codexアプリを使っている方へ</h2>
-        <p class="mt-3 leading-8 text-[var(--color-text)]">{copy.nd_codex}</p>
-        <p class="mt-2"><a href="https://github.com/kuma8088/notedock-codex" target="_blank" rel="noopener noreferrer" class={link}>NoteDock for CodexをGitHubで見る</a></p>
+        <div class="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+          <ol class="list-decimal space-y-3 pl-6 leading-8 text-[var(--color-text)] marker:font-bold marker:text-[var(--color-accent)]">
+            {copy.nd_steps.map(step => <li>{step}</li>)}
+          </ol>
+          <div>
+            <p class="leading-8 text-[var(--color-text)]">{copy.nd_steps_note}</p>
+            <div class="mt-6"><a href={`${plugin.repo}#日本語`} target="_blank" rel="noopener noreferrer" class={`inline-block ${button}`}>GitHubで手順を見る</a></div>
+            <h2 class="mt-12 text-xl">Codexアプリを使っている方へ</h2>
+            <p class="mt-3 leading-8 text-[var(--color-text)]">{copy.nd_codex}</p>
+            <p class="mt-2"><a href="https://github.com/kuma8088/notedock-codex" target="_blank" rel="noopener noreferrer" class={link}>NoteDock for CodexをGitHubで見る</a></p>
+          </div>
+        </div>
+        <h2 class="mt-12 text-xl md:mt-16">動画とブログで見る</h2>
+        <div class="notedock-video mt-5">
+          <VideoCard video={videos.notedock} />
+          <p class="mt-6"><a href="/claude-notedock-edit-notes/" class={link}>ブログで使い方を読む</a></p>
+        </div>
       </div>
-      <div>
-        <h2 class="text-xl">動画とブログで見る</h2>
-        <div class="mt-5"><VideoCard video={videos.notedock} /></div>
-        <p class="mt-6"><a href="/claude-notedock-edit-notes/" class={link}>ブログで使い方を読む</a></p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </KeepWords></div>
 </BaseLayout>
+
+<style is:global>
+  /* Only this page: lines break between words, at the marks from KeepWords. */
+  .notedock-page :is(p, li, figcaption, h2, h3) {
+    word-break: keep-all;
+    line-break: strict;
+    overflow-wrap: anywhere;
+    text-wrap: wrap;
+  }
+
+  .notedock-page :is(h2, h3, figcaption, p:has(> .keep)) {
+    text-wrap: balance;
+  }
+
+  .notedock-page figcaption {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* Tablets: three columns are too narrow for the text, and the pictures need the room of a thinner frame. */
+  @media (min-width: 768px) and (max-width: 899px) {
+    .notedock-page .md\:grid-cols-3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notedock-page figure > div {
+      padding: 1.25rem;
+    }
+  }
+
+  /* The two picture cards stay the same height when only one caption wraps. */
+  .notedock-page figure > div {
+    flex: none;
+  }
+
+  /* Wide windows: the video picture on the left; its title and the blog link on the right, from the top of the picture. */
+  @media (min-width: 768px) {
+    .notedock-video {
+      display: grid;
+      grid-template: auto auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 3rem;
+    }
+
+    .notedock-video > a {
+      display: grid;
+      grid-area: 1 / 1 / 5 / 3;
+      grid-template: subgrid / subgrid;
+    }
+
+    .notedock-video > a > div {
+      grid-area: 1 / 1 / 5 / 2;
+      align-self: start;
+    }
+
+    .notedock-video > a > h3 {
+      grid-area: 1 / 2;
+      margin-top: 0;
+    }
+
+    .notedock-video > a > p {
+      grid-area: 2 / 2;
+    }
+
+    .notedock-video > p {
+      grid-area: 3 / 2;
+      justify-self: start;
+    }
+  }
+</style>

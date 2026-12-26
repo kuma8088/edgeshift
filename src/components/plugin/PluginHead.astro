@@ -6,7 +6,11 @@ interface Props {
   kind: string;
   tagline: string;
   lead: string;
-  image: { src: string; width: number; height: number; alt: string; note: string };
+  image: { src: string; width: number; height: number; alt: string; note: string;
+    /** Closer crops for narrow windows, narrowest first, so the text in the picture stays readable. */
+    crops?: { src: string; width: number; height: number; maxWidth: number }[];
+    /** Extra classes for the picture, such as a frame around a crop. */
+    class?: string };
 }
 const { name, kind, tagline, lead, image } = Astro.props;
 ---
@@ -19,7 +23,14 @@ const { name, kind, tagline, lead, image } = Astro.props;
     <p class="mt-5 max-w-3xl leading-8 text-[var(--color-text)]">{lead}</p>
     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"><slot /></div>
     <figure class="mt-10">
-      <img src={image.src} alt={image.alt} width={image.width} height={image.height} class="w-full rounded-lg shadow-lg ring-1 ring-black/10" />
+      {image.crops ? (
+          <picture>
+            {image.crops.map(crop => <source media={`(max-width: ${crop.maxWidth}px)`} srcset={crop.src} width={crop.width} height={crop.height} />)}
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} class:list={['h-auto w-full rounded-lg shadow-lg ring-1 ring-black/10', image.class]} />
+          </picture>
+      ) : (
+          <img src={image.src} alt={image.alt} width={image.width} height={image.height} class="w-full rounded-lg shadow-lg ring-1 ring-black/10" />
+      )}
       <figcaption class="mt-3 text-sm text-[var(--color-text)]">{image.note}</figcaption>
     </figure>
   </div>
