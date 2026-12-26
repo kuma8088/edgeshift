@@ -1,0 +1,60 @@
+---
+// The user guide for Polaris Planner: one page with its own look, search and table of contents.
+// The text, styles and pictures are generated in the notes repository (build.mjs --site); do not edit the JSON by hand.
+import guide from '../../data/polaris-planner-guide.json';
+
+export const prerender = true;
+const title = 'Polaris Planner ユーザーガイド | EdgeShift';
+const description = 'Obsidianのプラグイン「Polaris Planner」の使い方です。入れ方、1年の目標を今日の仕事まで分ける手順、毎日のホームの見方、見直し、困ったときの直し方を、実際の画面の写真で説明します。';
+const url = new URL('/polaris-planner/guide/', Astro.site);
+const image = new URL('/og-image.png', Astro.site);
+const repo = 'https://github.com/kuma8088/obsidian-polaris-planner';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content="EdgeShift" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style is:inline set:html={guide.css}></style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="#" class="brand">Polaris Planner</a><small>ユーザーガイド</small>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6"></path></svg>
+          <input type="search" placeholder="ガイド内を検索" aria-label="ガイド内を検索" autocomplete="off" /><kbd>/</kbd>
+        </label>
+      </div>
+    </header>
+    <div class="layout">
+      <nav aria-label="記事の一覧"></nav>
+      <main>
+        <select aria-label="記事を選ぶ"></select>
+        <article aria-live="polite" class="home"><noscript>記事を読むには、JavaScriptをオンにしてください。</noscript><Fragment set:html={guide.top} /></article>
+        <footer>
+          <span><i>対象：Polaris Planner {guide.version}</i>　<i>{guide.date}に確かめました</i></span>
+          <a href="/polaris-planner/">Polaris Plannerの紹介ページ</a>
+          <a href={repo} target="_blank" rel="noopener">プラグインの公開ページ</a>
+          <a href="https://github.com/kuma8088/polaris-planner-vault" target="_blank" rel="noopener">Vaultの配布ページ</a>
+        </footer>
+      </main>
+      <aside aria-label="この記事の内容"></aside>
+    </div>
+    <dialog aria-label="写真"><button type="button">閉じる</button><div><img alt="" /></div></dialog>
+    <script is:inline set:html={guide.script}></script>
+  </body>
+</html>
