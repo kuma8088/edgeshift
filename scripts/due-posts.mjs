@@ -17,7 +17,7 @@ if (reached.length > 0) {
   const sitemap = await response.text();
   if (!response.ok || !sitemap.includes('<urlset')) throw new Error(`Could not read the sitemap of ${site}: ${response.status}`);
   const live = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname));
-  missing = reached.filter(post => !live.has('/' + post.slug + '/'));
+  missing = reached.filter(post => !live.has(new URL('/' + post.slug + '/', site).pathname));
 }
 console.error(missing.length ? 'To publish: ' + missing.map(post => post.slug).join(', ') : 'Nothing to publish.');
 console.log('due=' + (missing.length > 0));

@@ -47,7 +47,8 @@ for (const post of posts) {
     assert.ok(page.includes('<h2 id="' + id + '" data-stop="' + number + '"' + (answer ?? '') + '>'), post.slug);
   });
 }
-// Articles waiting for their publishAt: ready to go, and nowhere in the built site.
+// Articles waiting for their publishAt are nowhere in the built site.
+// To check their links and pages as well, build and run this with BLOG_NOW set to the publishAt.
 const built = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter(entry => entry.isFile() && /\.(html|xml|js|mjs|json)$/.test(entry.name))
   .map(entry => entry.parentPath + '/' + entry.name);
