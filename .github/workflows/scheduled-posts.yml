@@ -1,0 +1,49 @@
+name: Scheduled posts
+
+# Publishes blog articles whose publishAt has passed. workers/blog-clock starts this on time.
+# The schedule here is the spare: it runs hours late, and tells when the clock did not do its work.
+# Kept apart from deploy.yml: GitHub turns off a workflow with a schedule after 60 days without
+# activity in the repository, and that must not stop the deploys from main.
+on:
+  schedule:
+    - cron: '2-57/5 * * * *' # Not on the hour, when GitHub is busy. Runs can be hours late or skipped.
+  workflow_dispatch: # From workers/blog-clock, or by hand
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Look for articles to publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.posts.outputs.due }}
+      late: ${{ steps.posts.outputs.late }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with the site
+        id: posts
+        run: node scripts/due-posts.mjs >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions: # Everything the jobs in deploy.yml ask for, including the ones skipped here
+      contents: read
+      deployments: write
+      actions: write
+    secrets: inherit
+
+  clock-stopped:
+    name: Tell that the clock did not start this
+    needs: check
+    if: github.event_name == 'schedule' && needs.check.outputs.late == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # A failed run is what GitHub sends a mail about. The article itself is published by the job above.
+      - run: |
+          echo "::error::An article is over 30 minutes late. First look for a failed Deploy or Scheduled posts run here. If there is none, open https://edgeshift.tech/api/blog-clock: it shows how the clock went last time, and starts it if it stands still."
+          exit 1

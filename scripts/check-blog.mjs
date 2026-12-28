@@ -2,11 +2,15 @@
 // With the URL of a local server (npx wrangler pages dev dist), also opens the top page and every sitemap page.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { blogNow, isPublic, japanTime } from '../src/data/blog-schedule.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 const data = 'src/data/blog';
-const posts = readdirSync(data).filter(name => name.endsWith('.json'))
+const all = readdirSync(data).filter(name => name.endsWith('.json'))
   .map(name => JSON.parse(read(data + '/' + name)));
+const now = blogNow(); // Set BLOG_NOW to the same time as in the build
+const posts = all.filter(post => isPublic(post, now));
+const waiting = all.filter(post => !isPublic(post, now));
 const sitemap = read('dist/sitemap-0.xml');
 const list = read('dist/blog/index.html');
 const paths = new Set(posts.map(post => '/' + post.slug + '/'));
@@ -43,6 +47,20 @@ for (const post of posts) {
     assert.ok(page.includes('<h2 id="' + id + '" data-stop="' + number + '"' + (answer ?? '') + '>'), post.slug);
   });
 }
+// Articles waiting for their publishAt are nowhere in the built site.
+// To check their links and pages as well, build and run this with BLOG_NOW set to the publishAt.
+const built = readdirSync('dist', { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile() && /\.(html|xml|js|mjs|json)$/.test(entry.name))
+  .map(entry => entry.parentPath + '/' + entry.name);
+for (const post of waiting) {
+  assert.ok(readFileSync('dist' + post.cover).length > 0, post.cover);
+  for (const path of built) {
+    const text = read(path);
+    assert.ok(!text.includes('/' + post.slug + '/') && !text.includes(post.title), post.slug + ' is not public yet, but is in ' + path);
+  }
+}
+assert.deepEqual(JSON.parse(read('dist/blog-schedule.json')).waiting,
+  waiting.map(post => new Date(japanTime(post.publishAt)).toISOString()).sort());
 const byId = id => posts.find(post => post.id === id);
 assert.ok(byId(441).html.includes('href="/' + byId(433).slug + '/"'));
 
@@ -117,4 +135,4 @@ const extra = [...new Set(text)].filter(letter => {
 });
 console.log(extra.length + ' characters outside the core font' +
   (extra.length > 40 ? ': run scripts/build-fonts.py again to keep the articles light.' : '.'));
-console.log('Verified blog index and ' + posts.length + ' articles.');
+console.log('Verified blog index and ' + posts.length + ' articles. Waiting for publishAt: ' + waiting.length + '.');

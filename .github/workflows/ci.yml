@@ -24,5 +24,8 @@ jobs:
       - name: Type check
         run: npm run check
 
+      - name: Test
+        run: node --test tests/blog-schedule.test.mjs
+
       - name: Build
         run: npm run build

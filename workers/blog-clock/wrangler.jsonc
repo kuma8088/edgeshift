@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edgeshift-blog-clock",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Shows how the clock is doing, and winds it. Open it once after the first deploy.
+  "routes": [{ "pattern": "edgeshift.tech/api/blog-clock", "zone_name": "edgeshift.tech" }],
+  // An alarm of a Durable Object, not a Cron Trigger: the free plan has five Cron Triggers for the whole
+  // account and all are in use. Schedules on a Workflow need a paid plan.
+  "durable_objects": { "bindings": [{ "name": "CLOCK", "class_name": "BlogClock" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BlogClock"] }]
+  // Secret, added in the dashboard: GITHUB_TOKEN (fine-grained, only kuma8088/edgeshift, Actions: read and write)
+}

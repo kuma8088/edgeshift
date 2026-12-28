@@ -3,6 +3,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  workflow_call: # From scheduled-posts.yml
 
 jobs:
   deploy-pages:
@@ -11,8 +12,12 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    timeout-minutes: 15
+    concurrency: deploy-pages # One at a time, so an older build never lands on a newer one
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'push' && 'main' || '' }} # On a schedule, the newest main
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -35,6 +40,7 @@ jobs:
 
   deploy-worker:
     name: Deploy Contact Form Worker
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -61,3 +67,23 @@ jobs:
             RESEND_API_KEY
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+
+  keep-schedule-on:
+    name: Keep the schedule on
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      # GitHub turns the schedule off after 60 days without activity. Turn it on again with each new push,
+      # but leave it off when someone turned it off by hand.
+      - name: Turn on scheduled-posts.yml
+        run: |
+          workflow="repos/$GITHUB_REPOSITORY/actions/workflows/scheduled-posts.yml"
+          if [ "$(gh api "$workflow" --jq .state)" = disabled_inactivity ]; then
+            gh api -X PUT "$workflow/enable"
+            echo "::error::The schedule was off and is on again. Turn it off and on once by hand, or GitHub sends the mails about its failures to the bot: gh workflow disable scheduled-posts.yml && gh workflow enable scheduled-posts.yml"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
