@@ -1,0 +1,36 @@
+name: Scheduled posts
+
+# Publishes blog articles whose publishAt has passed.
+# Kept apart from deploy.yml: GitHub turns off a workflow with a schedule after 60 days without
+# activity in the repository, and that must not stop the deploys from main.
+on:
+  schedule:
+    - cron: '2-57/5 * * * *' # Not on the hour, when GitHub is busy. Runs can be hours late or skipped.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Look for articles to publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.posts.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with the site
+        id: posts
+        run: node scripts/due-posts.mjs >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions: # Everything the jobs in deploy.yml ask for, including the ones skipped here
+      contents: read
+      deployments: write
+      actions: write
+    secrets: inherit

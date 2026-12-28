@@ -1,4 +1,6 @@
 // Only reviewed, local article HTML belongs here. Never render remote input via set:html.
+import { blogNow, isPublic } from './blog-schedule.mjs';
+
 export interface Stop {
   /** The text of an <h2> in html, exactly. */
   heading: string;
@@ -13,6 +15,8 @@ export interface Post {
   slug: string;
   title: string;
   date: string;
+  /** "2027-01-10 21:00" in Japan time. Until then the article is left out of the site. Left out: public at once. */
+  publishAt?: string;
   topic: string;
   description: string;
   cover: string;
@@ -31,7 +35,9 @@ export interface Post {
 
 const files = import.meta.glob<Post>('./blog/*.json', { eager: true, import: 'default' });
 
-export const posts = Object.values(files).sort(
+const now = blogNow();
+
+export const posts = Object.values(files).filter(post => isPublic(post, now)).sort(
   (a, b) => b.date.localeCompare(a.date) || b.id - a.id,
 );
 
@@ -79,3 +85,6 @@ export const stopsFor = (post: Post): (Stop & { place: number })[] => {
     return { ...stop, place };
   });
 };
+
+// Also the articles still waiting, so a mistake stops the build today and not when they are due.
+Object.values(files).forEach(stopsFor);
