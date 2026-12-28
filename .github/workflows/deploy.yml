@@ -82,6 +82,8 @@ jobs:
           workflow="repos/$GITHUB_REPOSITORY/actions/workflows/scheduled-posts.yml"
           if [ "$(gh api "$workflow" --jq .state)" = disabled_inactivity ]; then
             gh api -X PUT "$workflow/enable"
+            echo "::error::The schedule was off and is on again. Turn it off and on once by hand, or GitHub sends the mails about its failures to the bot: gh workflow disable scheduled-posts.yml && gh workflow enable scheduled-posts.yml"
+            exit 1
           fi
         env:
           GH_TOKEN: ${{ github.token }}

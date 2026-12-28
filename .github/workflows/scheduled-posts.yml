@@ -45,5 +45,5 @@ jobs:
     steps:
       # A failed run is what GitHub sends a mail about. The article itself is published by the job above.
       - run: |
-          echo "::error::An article was over 30 minutes late. Look at the Workflow edgeshift-blog-clock at Cloudflare, and at its GITHUB_TOKEN."
+          echo "::error::An article is over 30 minutes late. First look for a failed Deploy or Scheduled posts run here. If there is none, open https://edgeshift.tech/api/blog-clock: it shows how the clock went last time, and starts it if it stands still."
           exit 1
