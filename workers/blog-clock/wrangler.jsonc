@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edgeshift-blog-clock",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // A schedule on a Workflow, not a Cron Trigger: the free plan has five Cron Triggers for the whole
+  // account and all are in use. Workflow schedules have their own limit of 100.
+  "workflows": [
+    {
+      "name": "edgeshift-blog-clock",
+      "binding": "BLOG_CLOCK",
+      "class_name": "BlogClock",
+      "schedules": ["*/15 * * * *"]
+    }
+  ]
+  // Secret, added in the dashboard: GITHUB_TOKEN (fine-grained, only kuma8088/edgeshift, Actions: read and write)
+}

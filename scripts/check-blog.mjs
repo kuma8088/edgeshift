@@ -2,7 +2,7 @@
 // With the URL of a local server (npx wrangler pages dev dist), also opens the top page and every sitemap page.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { blogNow, isPublic } from '../src/data/blog-schedule.mjs';
+import { blogNow, isPublic, japanTime } from '../src/data/blog-schedule.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 const data = 'src/data/blog';
@@ -59,6 +59,8 @@ for (const post of waiting) {
     assert.ok(!text.includes('/' + post.slug + '/') && !text.includes(post.title), post.slug + ' is not public yet, but is in ' + path);
   }
 }
+assert.deepEqual(JSON.parse(read('dist/blog-schedule.json')).waiting,
+  waiting.map(post => new Date(japanTime(post.publishAt)).toISOString()).sort());
 const byId = id => posts.find(post => post.id === id);
 assert.ok(byId(441).html.includes('href="/' + byId(433).slug + '/"'));
 

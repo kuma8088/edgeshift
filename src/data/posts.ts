@@ -1,5 +1,5 @@
 // Only reviewed, local article HTML belongs here. Never render remote input via set:html.
-import { blogNow, isPublic } from './blog-schedule.mjs';
+import { blogNow, isPublic, japanTime } from './blog-schedule.mjs';
 
 export interface Stop {
   /** The text of an <h2> in html, exactly. */
@@ -40,6 +40,10 @@ const now = blogNow();
 export const posts = Object.values(files).filter(post => isPublic(post, now)).sort(
   (a, b) => b.date.localeCompare(a.date) || b.id - a.id,
 );
+
+/** When the waiting articles go public, for the clock that starts the publishing. */
+export const waitingTimes = Object.values(files).filter(post => !isPublic(post, now))
+  .map(post => new Date(japanTime(post.publishAt)).toISOString()).sort();
 
 export const pathFor = (post: Post) => '/' + post.slug + '/';
 

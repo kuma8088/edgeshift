@@ -5,7 +5,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const MAX_DAYS = 50;
 
 /** "2027-01-10 21:00" in Japan time, as milliseconds. NaN when it is written any other way. */
-const japanTime = text => {
+export const japanTime = text => {
   if (typeof text !== 'string' || !/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(text)) return NaN;
   const time = Date.parse(text.replace(' ', 'T') + ':00+09:00');
   // Date.parse turns February 30 into March 2, so compare with what was written.

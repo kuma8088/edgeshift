@@ -1,12 +1,13 @@
 name: Scheduled posts
 
-# Publishes blog articles whose publishAt has passed.
+# Publishes blog articles whose publishAt has passed. workers/blog-clock starts this on time.
+# The schedule here is the spare: it runs hours late, and tells when the clock did not do its work.
 # Kept apart from deploy.yml: GitHub turns off a workflow with a schedule after 60 days without
 # activity in the repository, and that must not stop the deploys from main.
 on:
   schedule:
     - cron: '2-57/5 * * * *' # Not on the hour, when GitHub is busy. Runs can be hours late or skipped.
-  workflow_dispatch:
+  workflow_dispatch: # From workers/blog-clock, or by hand
 
 permissions:
   contents: read
@@ -18,6 +19,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       due: ${{ steps.posts.outputs.due }}
+      late: ${{ steps.posts.outputs.late }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,3 +36,14 @@ jobs:
       deployments: write
       actions: write
     secrets: inherit
+
+  clock-stopped:
+    name: Tell that the clock did not start this
+    needs: check
+    if: github.event_name == 'schedule' && needs.check.outputs.late == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # A failed run is what GitHub sends a mail about. The article itself is published by the job above.
+      - run: |
+          echo "::error::An article was over 30 minutes late. Look at the Workflow edgeshift-blog-clock at Cloudflare, and at its GITHUB_TOKEN."
+          exit 1

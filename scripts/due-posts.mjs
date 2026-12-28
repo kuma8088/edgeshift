@@ -1,7 +1,8 @@
-// Prints due=true when an article has reached its publishAt but is not on the site yet. No dependencies.
+// Prints due=true when an article has reached its publishAt but is not on the site yet, and late=true when that
+// was more than 30 minutes ago: workers/blog-clock should have started the publishing by then. No dependencies.
 // Looks at the site itself, so a run that GitHub skipped is made up for by the next one.
 import { readFileSync, readdirSync } from 'node:fs';
-import { blogNow, isPublic } from '../src/data/blog-schedule.mjs';
+import { blogNow, isPublic, japanTime } from '../src/data/blog-schedule.mjs';
 
 const site = process.argv[2] ?? 'https://edgeshift.pages.dev';
 const data = new URL('../src/data/blog/', import.meta.url);
@@ -21,3 +22,4 @@ if (reached.length > 0) {
 }
 console.error(missing.length ? 'To publish: ' + missing.map(post => post.slug).join(', ') : 'Nothing to publish.');
 console.log('due=' + (missing.length > 0));
+console.log('late=' + missing.some(post => now - japanTime(post.publishAt) > 30 * 60 * 1000));
