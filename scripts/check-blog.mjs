@@ -75,10 +75,10 @@ const pages = readdirSync('src/pages', { recursive: true })
 const hidden = pages.filter(name => noindex.some(layout => read('src/pages/' + name).includes(layout)))
   .map(name => '/' + name.replace(/(index)?\.astro$/, '/').replace(/\/+$/, '') + '/');
 assert.ok(hidden.includes('/admin/') && hidden.includes('/auth/login/'));
-for (const path of [...hidden, '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/', '/courses/elementor-manual/']) {
+for (const path of [...hidden, '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/newsletter/archive/', '/shop/', '/shop/success/', '/courses/elementor-manual/']) {
   assert.ok(!listed.has(path), 'should not be in the sitemap: ' + path);
 }
-for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/shop/', '/newsletter/archive/', '/works/', '/about/', '/notedock/', '/polaris-planner/']) {
+for (const path of ['/', '/blog/', '/contact/', '/privacy/', '/works/', '/about/', '/notedock/', '/polaris-planner/']) {
   assert.ok(listed.has(path), 'missing from the sitemap: ' + path);
 }
 // The old course takes no new registrations: no form on its page, and nothing on the site calls the register endpoint.
@@ -108,6 +108,11 @@ for (const post of posts) {
 }
 const orphans = [...linked].filter(([, count]) => count === 0).map(([slug]) => slug);
 assert.deepEqual(orphans, [], 'never shown as related');
+// Without 404.html, Cloudflare Pages answers a missing page with the top page and 200.
+const missing = read('dist/404.html');
+assert.ok(missing.includes('ページが見つかりません') && missing.includes('content="noindex"') && !sitemap.includes('/404'));
+const popular = [...missing.matchAll(/<a href="(\/[^"]+)" class="group/g)].map(match => match[1]);
+assert.ok(popular.length === 3 && popular.every(path => paths.has(path)), 'articles on the 404 page: ' + popular);
 const server = process.argv[2];
 if (server) {
   const open = async path => {
@@ -117,6 +122,11 @@ if (server) {
   };
   for (const path of listed.keys()) {
     assert.ok(!(await open(path)).includes('noindex'), 'noindex: ' + path);
+  }
+  for (const path of ['/no-such-page/', '/no-such-page', '/blog/no-such/', '/polaris-planner/no-such/', '/sitemap.xml']) {
+    const response = await fetch(new URL(path, server));
+    assert.equal(response.status, 404, path);
+    assert.ok((await response.text()).includes('ページが見つかりません'), path);
   }
   const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 3);
   const section = (await open('/')).split('id="latest-posts"')[1]?.split('</section>')[0] ?? '';

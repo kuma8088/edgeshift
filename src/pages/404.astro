@@ -1,0 +1,34 @@
+---
+// Cloudflare Pages shows this, with status 404, for every page that does not exist.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/blog/PostCard.astro';
+import { posts } from '../data/posts';
+
+export const prerender = true;
+
+// Picked by hand from the search and page view records of 2026-12-29.
+const popular = [
+  'claude-notedock-edit-notes',
+  'obsidian-ai-plugin-claudian-full-agent-subscription',
+  'claude-pro-limit-codex-migration-10min',
+].flatMap(slug => posts.filter(post => post.slug === slug));
+---
+<BaseLayout title="ページが見つかりません" description="お探しのページは見つかりませんでした。">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="bg-[var(--color-ground)]">
+    <div class="mx-auto max-w-5xl px-6 py-14 md:py-20">
+      <h1 class="text-[1.75rem] leading-snug md:text-4xl">ページが見つかりません</h1>
+      <p class="mt-6 leading-8 [word-break:auto-phrase] text-[var(--color-text)]">ページの URL が変わったか、入力した URL がまちがっているかもしれません。<br class="hidden md:inline" />お探しの記事は、ブログ一覧から見つけられます。</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/blog/" class="w-full rounded border-2 text-center sm:w-auto border-[var(--color-accent)] bg-[var(--color-accent)] px-6 py-3.5 font-bold text-white hover:bg-[var(--color-accent-hover)]">ブログ一覧を見る</a>
+        <a href="/" class="w-full rounded border-2 text-center sm:w-auto border-[var(--color-accent)] bg-white px-6 py-3.5 font-bold text-[var(--color-accent)] hover:bg-[var(--color-accent-light)]">トップページへ</a>
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto max-w-5xl px-6 py-14">
+    <h2 class="mb-7 text-2xl font-bold text-neutral-900">よく見られている記事</h2>
+    <ul class="grid gap-7 [word-break:auto-phrase] sm:grid-cols-2 lg:grid-cols-3">
+      {popular.map(post => <li><PostCard post={post} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>

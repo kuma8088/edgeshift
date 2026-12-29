@@ -13,7 +13,7 @@ const reached = readdirSync(data).filter(name => name.endsWith('.json'))
 
 let missing = [];
 if (reached.length > 0) {
-  // Not the article's own URL: the site answers 200 for pages that do not exist.
+  // Not the article's own URL: until 2026-12-29 the site answered 200 for pages that do not exist.
   const response = await fetch(new URL('/sitemap-0.xml', site));
   const sitemap = await response.text();
   if (!response.ok || !sitemap.includes('<urlset')) throw new Error(`Could not read the sitemap of ${site}: ${response.status}`);
