@@ -9,7 +9,8 @@ import cloudflare from '@astrojs/cloudflare';
 // Pages behind a login (noindex) and pages shown only after an action. Not for search results.
 const notForSearch = [
   '/admin/', '/auth/', '/learn/', '/my/',
-  '/newsletter/confirmed/', '/newsletter/unsubscribed/', '/shop/success/',
+  '/newsletter/confirmed/', '/newsletter/unsubscribed/',
+  '/newsletter/archive/', '/shop/', // Nothing to read there yet
   '/courses/elementor-manual/', // Registration closed
 ];
 
