@@ -6,7 +6,7 @@ const DISPATCH = 'https://api.github.com/repos/kuma8088/edgeshift/actions/workfl
 export async function startPublishing(token: string | undefined, now: number, force: boolean): Promise<string> {
   if (!force) {
     const site = await fetch(SCHEDULE, { signal: AbortSignal.timeout(10_000) });
-    // A page that does not exist also answers 200, with HTML. Then json() throws.
+    // A page that does not exist answers with HTML. Then json() throws.
     const { waiting } = await site.json() as { waiting: string[] };
     if (!waiting.some(time => Date.parse(time) <= now)) return 'nothing to publish';
   }

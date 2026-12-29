@@ -27,7 +27,7 @@ const popular = [
   </section>
   <section class="mx-auto max-w-5xl px-6 py-14">
     <h2 class="mb-7 text-2xl font-bold text-neutral-900">よく見られている記事</h2>
-    <ul class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-7 [word-break:auto-phrase] sm:grid-cols-2 lg:grid-cols-3">
       {popular.map(post => <li><PostCard post={post} /></li>)}
     </ul>
   </section>
