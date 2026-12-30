@@ -1,7 +1,7 @@
 // Run after npm run build. No runtime dependencies.
 // With the URL of a local server (npx wrangler pages dev dist), also opens the top page and every sitemap page.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { blogNow, isPublic, japanTime } from '../src/data/blog-schedule.mjs';
 
 const read = path => readFileSync(path, 'utf8');
@@ -29,7 +29,8 @@ for (const path of ['/blog/', ...paths]) {
 for (const post of posts) {
   assert.ok(readFileSync('dist' + post.cover).length > 0, post.cover);
   for (const [, link] of post.html.matchAll(/href="(\/[^"]*)"/g)) {
-    assert.ok(paths.has(link), link);
+    // Another article, or a file to download or enlarge.
+    assert.ok(paths.has(link) || statSync('dist' + link, { throwIfNoEntry: false })?.isFile(), link);
   }
   const page = read('dist/' + post.slug + '/index.html');
   assert.ok(page.includes('src="' + post.cover + '"'));
