@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="625" viewBox="0 0 370 625" role="img" aria-labelledby="02-m-title 02-m-desc">
+<title id="02-m-title">PARAと今の保存先を併用する</title>
+<desc id="02-m-desc">保管庫の中で、分類するノートはProjects、Areas、Resources、Archiveに置きます。新しいノートは保管庫直下を仮置きに使えます。デイリーノートと画像は今の保存先を使います。</desc>
+<defs><marker id="arrow" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto" viewBox="0 0 4 4"><path d="M 0 0 L 4 2 L 0 4 z" fill="#0d4a52"/></marker></defs>
+<rect x="0" y="0" width="370" height="625" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<g font-family="Hiragino Kaku Gothic ProN, Hiragino Sans, Meiryo, Noto Sans CJK JP, sans-serif">
+<text x="20" y="35" font-size="17" font-weight="750" fill="#0d4a52" text-anchor="start">保管庫の配置例</text>
+<text x="20" y="70" font-size="24" font-weight="800" fill="#0d4a52" text-anchor="start">PARAと今の保存先を併用する</text>
+<rect x="20" y="99" width="330" height="267" rx="12" fill="#e7eef1" stroke="none" stroke-width="0"/>
+<rect x="20" y="382" width="330" height="223" rx="12" fill="#e7eef1" stroke="none" stroke-width="0"/>
+<text x="37" y="132" font-size="22" font-weight="800" fill="#0d4a52" text-anchor="start">PARAの4フォルダ</text>
+<text x="37" y="415" font-size="21" font-weight="800" fill="#0d4a52" text-anchor="start">新着・日記・画像の保存先</text>
+<text x="37" y="169" font-size="20" font-weight="800" fill="#0d4a52" text-anchor="start">Projects</text>
+<text x="37" y="191" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">終わりのある仕事</text>
+<text x="37" y="222" font-size="20" font-weight="800" fill="#0d4a52" text-anchor="start">Areas</text>
+<text x="37" y="244" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">続けて受け持つ役目</text>
+<text x="37" y="275" font-size="20" font-weight="800" fill="#0d4a52" text-anchor="start">Resources</text>
+<text x="37" y="297" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">あとで見返す資料</text>
+<text x="37" y="328" font-size="20" font-weight="800" fill="#0d4a52" text-anchor="start">Archive</text>
+<text x="37" y="350" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">終えた・休止中の記録</text>
+<text x="37" y="452" font-size="18" font-weight="800" fill="#0d4a52" text-anchor="start">新しいノート</text>
+<text x="37" y="474" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">保管庫直下に仮置きする例</text>
+<text x="37" y="504" font-size="18" font-weight="800" fill="#0d4a52" text-anchor="start">デイリーノート</text>
+<text x="37" y="526" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">今の日付別の保存先</text>
+<text x="37" y="556" font-size="18" font-weight="800" fill="#0d4a52" text-anchor="start">貼った画像</text>
+<text x="37" y="578" font-size="17" font-weight="500" fill="#0f2a2e" text-anchor="start">今の添付ファイルの保存先</text>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="417" viewBox="0 0 370 417" role="img" aria-labelledby="01-m-title 01-m-desc">
+<title id="01-m-title">「写真の撮り方」は1枚を共有</title>
+<desc id="01-m-desc">Projectsの社内勉強会の準備とArchiveの夏の旅行から、Resourcesの写真の撮り方にそれぞれリンクします。</desc>
+<defs><marker id="arrow" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto" viewBox="0 0 4 4"><path d="M 0 0 L 4 2 L 0 4 z" fill="#0d4a52"/></marker></defs>
+<rect x="0" y="0" width="370" height="417" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<g font-family="Hiragino Kaku Gothic ProN, Hiragino Sans, Meiryo, Noto Sans CJK JP, sans-serif">
+<text x="21" y="32" font-size="15" font-weight="700" fill="#0d4a52" text-anchor="start">架空の見本</text>
+<text x="21" y="66" font-size="24" font-weight="800" fill="#0d4a52" text-anchor="start">「写真の撮り方」は1枚を共有</text>
+<rect x="21" y="91" width="301" height="71" rx="12" fill="#e7eef1" stroke="#0d4a52" stroke-width="2"/>
+<rect x="21" y="176" width="301" height="71" rx="12" fill="#e7eef1" stroke="#0d4a52" stroke-width="2"/>
+<text x="35" y="116" font-size="17" font-weight="750" fill="#0d4a52" text-anchor="start">Projects</text>
+<text x="35" y="143" font-size="21" font-weight="800" fill="#0f2a2e" text-anchor="start">社内勉強会の準備</text>
+<text x="35" y="201" font-size="17" font-weight="750" fill="#0d4a52" text-anchor="start">Archive</text>
+<text x="35" y="228" font-size="21" font-weight="800" fill="#0f2a2e" text-anchor="start">夏の旅行</text>
+<path d="M 287 163 V 171 H 346 V 283 H 264 V 311" fill="none" stroke="#0d4a52" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 146 248 V 311" fill="none" stroke="#0d4a52" stroke-width="5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="157" y="285" font-size="17" font-weight="700" fill="#0d4a52" text-anchor="start">リンク</text>
+<rect x="21" y="318" width="318" height="78" rx="12" fill="#b4e64c" stroke="#0d4a52" stroke-width="2"/>
+<text x="35" y="346" font-size="17" font-weight="750" fill="#0d4a52" text-anchor="start">Resources</text>
+<text x="35" y="377" font-size="23" font-weight="800" fill="#0d4a52" text-anchor="start">写真の撮り方</text>
+</g>
+</svg>
