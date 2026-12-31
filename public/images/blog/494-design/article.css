@@ -1,0 +1,126 @@
+.entry .cd-figure {
+  margin-block: 1.4rem;
+}
+.entry .cd-figure img {
+  display: block;
+  width: min(100%, var(--shot-width));
+  height: auto;
+  margin: 0;
+  border: 1px solid #c9d7dd;
+  border-radius: .5rem;
+}
+.cd-shot-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.entry .cd-figure figcaption {
+  margin-block-start: .45rem;
+  line-height: 1.6;
+}
+.cd-pair, .cd-readme {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .7rem 1rem;
+}
+.cd-readme figcaption {
+  grid-column: 1 / -1;
+}
+.entry .cd-pair > figure {
+  margin-block: 0;
+}
+.entry .cd-pair:has(> figure) {
+  margin-block: 1.4rem;
+}
+.cd-mobile-detail {
+  display: none;
+}
+.entry .cd-video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .6rem;
+  background: #0f2a2e;
+}
+.cd-copy {
+  padding: .9rem;
+  border: 1px solid #c9d7dd;
+  border-radius: .6rem;
+  background: #e7eef1;
+}
+.cd-copy button {
+  color: #fff;
+  background: #0d4a52;
+  min-height: 2.75rem;
+  padding: .25rem .8rem;
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.cd-copy button:hover {
+  background: #08363d;
+}
+.cd-status {
+  color: #0d4a52;
+  font-size: .875rem;
+}
+.entry .cd-copy pre {
+  color: #0f2a2e;
+  background: #fff;
+  margin-block: .65rem 0;
+  padding: .7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.entry .cd-copy code {
+  font-family: inherit;
+  font-size: .95rem;
+}
+@media (max-width: 639px) {
+  .cd-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cd-mobile-detail {
+    display: grid;
+    gap: .55rem;
+    margin-block-start: .55rem;
+  }
+}
+.entry details.cd-video {
+  margin-block: 1.4rem;
+}
+.cd-video summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .35rem;
+  width: fit-content;
+  max-width: 100%;
+}
+.cd-video summary::-webkit-details-marker {
+  display: none;
+}
+.entry .cd-video summary img {
+  display: block;
+  width: min(100%, var(--shot-width));
+  height: auto;
+  margin: 0;
+  border-radius: .6rem;
+  border: 1px solid #c9d7dd;
+}
+.cd-video-label, .cd-video-close {
+  color: #0d4a52;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.cd-video-close, .cd-video[open] .cd-video-label, .cd-video[open] summary img {
+  display: none;
+}
+.cd-video[open] .cd-video-close {
+  display: inline;
+  margin-block-end: .4rem;
+}
