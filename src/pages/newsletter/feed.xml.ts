@@ -112,8 +112,8 @@ export const GET: APIRoute = async ({ site, url }) => {
     <lastBuildDate>${buildDate}</lastBuildDate>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml"/>
     <generator>Astro + Cloudflare</generator>
-    <webMaster>naoya.iimura@gmail.com (EdgeShift)</webMaster>
-    <managingEditor>naoya.iimura@gmail.com (EdgeShift)</managingEditor>
+    <webMaster>contact@edgeshift.tech (EdgeShift)</webMaster>
+    <managingEditor>contact@edgeshift.tech (EdgeShift)</managingEditor>
     <copyright>Copyright ${new Date().getFullYear()} EdgeShift. All rights reserved.</copyright>${rssItems}
   </channel>
 </rss>`;
