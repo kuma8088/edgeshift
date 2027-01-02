@@ -34,6 +34,6 @@ export const plugins: Plugin[] = [
     image: { src: '/images/plugins/polaris-home.webp', width: 1512, height: 1487, alt: 'Polaris Plannerのホームのいちばん上。「2027年の計画」の下に今週の目標が開いていて、1月と1〜3月は1行ずつにたたまれている' },
     row: { src: '/images/plugins/polaris-tasks.webp', width: 924, height: 715, alt: '今日のタスク2つ。上のタスクは「つながる先」を押して開き、今週、今月、四半期、1年の目標が並ぶ' },
     note: '架空の人の計画を入れた画面です',
-    facts: ['無料。画面は日本語だけ', 'タスクを作って目標とつなげるには、別の方が作ったプラグイン「TaskNotes」も必要', 'AppleシリコンのMacと、その中で動かしたARM版のWindows 11で動作を確認。IntelやAMDのWindowsパソコンでは、まだ試していません'],
+    facts: ['無料。画面は日本語だけ', 'タスクを作って目標とつなげるには、別の方が作ったプラグイン「TaskNotes」も必要', 'AppleシリコンのMacと、その中で動かしたARM版のWindows 11（0.1.2まで）で動作を確認。IntelやAMDのWindowsパソコンでは、まだ試していません'],
   },
 ];

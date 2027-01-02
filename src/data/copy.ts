@@ -118,7 +118,7 @@ export const copy = {
     "今の版は0.2.1です。画面は日本語だけです。",
     "Obsidian 1.15.1以上が必要です。",
     "タスクを作って目標とつなげるには、別の方が作ったプラグイン「TaskNotes」も必要です。",
-    "AppleシリコンのMac（macOS 27）と、そのMacの中で動かしたARM版のWindows 11で確かめました。どちらもObsidian 1.16.2です。",
+    "AppleシリコンのMac（macOS 27）と、そのMacの中で動かしたARM版のWindows 11で確かめました。どちらもObsidian 1.16.2です。Windowsで確かめたのは0.1.2までです。",
     "IntelやAMDのCPUのWindowsパソコン、ふつうのLinuxパソコン、スマホ、タブレットでは、まだ試していません。2台の端末での同期も、まだ試していません。",
     "すでにノートがあるVault（Obsidianでノートを入れるフォルダー）に入れるときは、先にバックアップを取ってください。"
   ],
